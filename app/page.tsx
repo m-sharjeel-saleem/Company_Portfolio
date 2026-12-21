@@ -27,7 +27,7 @@ export default function Home() {
 
         <section className="sec" id="roles">
           <div className="wrap">
-            <SectionHead no="↳" name="Hire me as" title="One engineer. Six ways to hire me." text="Not just the projects on this page. Pick the role you need and see what I do in it." />
+            <SectionHead no="00" name="Hire me as" title="One engineer. Seven ways to hire me." text="Embed me in your team as a forward deployed engineer, or pick the single role you need." />
             <Reveal><Roles roles={roles} /></Reveal>
           </div>
         </section>

@@ -1,17 +1,14 @@
 export const site = {
   name: "Sharjeel Saleem",
-  role: "AI automation and agentic AI engineer",
-  tagline: "AI automation · Claude Certified",
+  role: "Forward deployed AI engineer",
+  tagline: "Forward Deployed AI Engineer · Claude Certified",
   linkedin: "https://www.linkedin.com/in/msharjeelsaleem/",
   credly: "https://www.credly.com/badges/cda40ef1-8a06-4e10-b01a-b61c5cc83201",
   oldPortfolio: "https://muhammad-sharjeel-portfolio.netlify.app/",
   github: "https://github.com/m-sharjeel-saleem",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   booking: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
-  ).replace(/\/$/, ""),
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   countries: ["Australia", "the Netherlands", "Singapore", "Sri Lanka", "the UAE", "Pakistan"],
 };
 
@@ -368,6 +365,15 @@ export type Role = { title: string; sub: string; description: string; hire: stri
 
 export const roles: Role[] = [
   {
+    title: "Forward Deployed AI Engineer",
+    sub: "Embedded in your team",
+    description: "I join your team for the length of the job, like one of your own. I sit in on the real work, find where the hours go, and ship AI agents and automations into your live systems, then stay until your people run them with confidence.",
+    hire: ["Join your team for a set block of weeks or days a month", "Map how the work really gets done, with the people who do it", "Ship AI agents and automations into your live systems", "Measure the hours saved and the mistakes caught", "Train your team and hand everything over"],
+    firstJob: "Two weeks with your operations team, ending with one automation live and a ranked list of the next five.",
+    tools: ["Claude API", "MCP", "n8n", "Python", "Your own stack"],
+    need: "Forward deployed",
+  },
+  {
     title: "AI Engineer",
     sub: "LLM apps, RAG and agents",
     description: "I design and build AI features that work on real business data: assistants that answer from your documents, agents that take actions, and the tests that prove they’re right.",
@@ -424,20 +430,20 @@ export const roles: Role[] = [
   },
 ];
 
-export const needs = ["AI agent", "Automation", "Dashboard", "Website", "Tracking / GTM", "App", "Ongoing help", "Not sure"];
+export const needs = ["Forward deployed", "AI agent", "Automation", "Dashboard", "Website", "Tracking / GTM", "App", "Ongoing help", "Not sure"];
 
 export const engagements = [
   { tag: "Start here", title: "Automation audit", body: "A 20-minute call, then a short written list of what to automate first and what it would save your team.", points: ["Free first call", "Written list of quick wins", "No obligation"], cta: "Book the audit" },
   { tag: "Most common", title: "Fixed-scope project", body: "One defined job, like an AI agent, a dashboard or a website, built and handed over against a one-page plan.", points: ["Clear scope and timeline", "Built in your accounts", "Handover with guides"], cta: "Start a project" },
-  { tag: "Ongoing", title: "Fractional AI engineer", body: "A set number of days each month. I keep your automations running and keep building the next thing on your list.", points: ["Monthly plan and check-in", "Fixes and new builds", "Pause or stop any month"], cta: "Talk about a retainer", dark: true },
-  { tag: "For teams", title: "Join your team", body: "I work inside your team as a contract AI or automation engineer, in your tools and your stand-ups.", points: ["Works with your developers", "Your repos, your process", "Short or long contracts"], cta: "Discuss a contract" },
+  { tag: "Ongoing", title: "Forward deployed engineer", body: "Set days each month inside your team, in your tools and your meetings. I keep your automations running and ship the next thing on your list.", points: ["Monthly plan and check-in", "Fixes and new builds", "Pause or stop any month"], cta: "Talk about embedding me", dark: true },
+  { tag: "For dev teams", title: "Join your dev team", body: "I join your engineering team as a contract AI engineer, in your repos, your reviews and your stand-ups.", points: ["Works with your developers", "Your repos, your process", "Short or long contracts"], cta: "Discuss a contract" },
 ];
 
 export const steps = [
-  { title: "A 20-minute call", body: "You walk me through the job that slows you down. I tell you straight whether it’s worth building.", you: "You: 20 minutes and a rough idea of the problem." },
+  { title: "Listen first", body: "You walk me through the job that slows you down. I tell you straight whether it’s worth building.", you: "You: 20 minutes and a rough idea of the problem." },
   { title: "A one-page plan", body: "What gets built, what doesn’t, how unusual cases are handled, and when it’s ready.", you: "You: read it and say yes, or change it." },
-  { title: "Build and test", body: "Built in your accounts and tested on your real examples, including the awkward ones.", you: "You: a short written update from me every week." },
-  { title: "Handover", body: "A walkthrough and written guides, so your team can run it. I stay on for fixes and changes.", you: "You: a working system you own." },
+  { title: "Ship into your systems", body: "Built in your accounts and tested on your real examples, including the awkward ones.", you: "You: a short written update from me every week." },
+  { title: "Hand over, stay close", body: "A walkthrough and written guides, so your team can run it. I stay on for fixes and changes.", you: "You: a working system you own." },
 ];
 
 export type FaqGroup = { group: string; items: [string, string][] };

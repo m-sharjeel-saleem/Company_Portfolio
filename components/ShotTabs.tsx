@@ -10,7 +10,7 @@ export default function ShotTabs({ shots, priority }: { shots: Shot[]; priority?
   const s = shots[i];
   return (
     <>
-      <div className="pin" style={{ transform: "rotate(-.6deg)" }}>
+      <div className="pin">
         <i className="pin__tape" />
         <div className="shot-bar">{s.url}</div>
         <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.alt} full size`}>

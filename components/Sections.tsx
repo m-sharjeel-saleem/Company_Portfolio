@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 import HeroTitle from "./HeroTitle";
 import CountUp from "./CountUp";
 import Clock from "./Clock";
+import Pipeline from "./Pipeline";
 
 export function SectionHead({ no, name, title, text }: { no: string; name: string; title: string; text?: string }) {
   return (
@@ -19,30 +20,27 @@ export function SectionHead({ no, name, title, text }: { no: string; name: strin
 export function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="hero__grid" aria-hidden="true"><div>{Array.from({ length: 12 }, (_, i) => <span key={i} />)}</div></div>
       <div className="wrap">
         <div className="tags">
-          <span className="tag"><b>Independent engineer</b> · Islamabad, working worldwide</span>
-          <span className="tag"><b>Claude Certified Architect</b> · AI automation and agentic AI</span>
-          <span className="tag tag--ok"><i className="dot" />Available for new projects</span>
+          <span className="tag"><b>Forward Deployed AI Engineer</b></span>
+          <span className="tag"><b>Claude Certified Architect</b> · Anthropic</span>
+          <span className="tag tag--ok"><i className="dot" />Taking new projects</span>
         </div>
         <HeroTitle />
         <div className="hero__row">
           <div className="hero__lead">
-            <p>I build AI automations, AI agents, dashboards, websites and apps for businesses that are tired of doing the same work by hand every week.</p>
+            <p>I work inside your business like one of your team, find the work that eats your week, and <b>ship AI agents and automations that do it</b>, in your own systems.</p>
+            <Reveal className="hero__btns" delay={0.5}>
+              <a className="btn btn--acc" href="#contact">Book a free automation audit <span className="ar">→</span></a>
+              <a className="btn btn--ghost" href="#work">See the work</a>
+            </Reveal>
+            <Reveal className="me" delay={0.6}>
+              <span className="me__pic"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="52px" priority style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
+              <p><b>Sharjeel Saleem</b>You talk to the person who builds it.</p>
+            </Reveal>
           </div>
-          <Reveal className="hero__act" delay={0.6}>
-            <div className="hero__btns">
-              <a className="btn btn--red" href="#contact">Tell me about your business <span className="ar">→</span></a>
-              <a className="link" href="#work">See the work ↓</a>
-            </div>
-            <div className="me">
-              <span className="me__pic"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="64px" priority style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
-              <p className="hand">
-                <svg viewBox="0 0 42 34" aria-hidden="true"><path d="M38 4C26 4 12 10 6 28M6 28l-2-10M6 28l9-4" /></svg>
-                you’ll talk to me, the person who builds it
-              </p>
-            </div>
+          <Reveal className="hero__vis" delay={0.3}>
+            <Pipeline />
           </Reveal>
         </div>
         <div className="facts">
@@ -105,7 +103,7 @@ export function Impact() {
   return (
     <section className="impact" aria-label="The businesses behind the work">
       <div className="wrap">
-        <Reveal><p className="eyebrow" style={{ color: "#9a968c" }}>The businesses I build for</p></Reveal>
+        <Reveal><p className="eyebrow">The businesses I build for</p></Reveal>
         <div className="impact__grid">
           {impact.map((m, i) => (
             <Reveal key={m.who} delay={i * 0.08}>
@@ -176,7 +174,7 @@ export function WorkWall() {
                   <div key={t}><i>{i + 1}</i><span className="hand">{t}</span></div>
                 ))}
               </div>
-              <span className="btn" style={{ marginTop: 24 }}>Read the full case study <span className="ar">→</span></span>
+              <span className="btn btn--ghost" style={{ marginTop: 24 }}>Read the full case study <span className="ar">→</span></span>
             </div>
           </Link>
         </Reveal>
@@ -194,8 +192,8 @@ export function WorkWall() {
           ))}
         </div>
         <div className="wall__note">
-          <p style={{ color: "var(--ink)", maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call.</p>
-          <a className="btn" href="#contact">Talk about your project <span className="ar">→</span></a>
+          <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call.</p>
+          <a className="btn btn--acc" href="#contact">Talk about your project <span className="ar">→</span></a>
         </div>
       </div>
     </section>
@@ -232,14 +230,13 @@ export function About() {
         <div className="about">
           <Reveal className="about__ph">
             <div className="photo">
-              <i className="pin__tape" />
               <div className="photo__img"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="(max-width: 860px) 280px, 380px" style={{ objectFit: "cover" }} /></div>
-              <span className="hand">that’s me, Sharjeel</span>
+              <span className="hand"><span>Sharjeel Saleem</span><span>Islamabad · UTC+5</span></span>
             </div>
           </Reveal>
           <div className="about__tx">
-            <Reveal><h3>I’m an AI and automation engineer based in Islamabad.</h3></Reveal>
-            <Reveal delay={0.05}><p>I work directly with you, so the person on your first call is the person who writes the code, answers your messages and hands the work over. No account managers, no juniors you never meet.</p></Reveal>
+            <Reveal><h3>I’m a forward deployed AI engineer based in Islamabad.</h3></Reveal>
+            <Reveal delay={0.05}><p>Forward deployed means I don’t design from a distance. I join your team for the length of the job, sit in on how the work is really done, and build inside the tools you already use. The person on your first call is the person who writes the code and hands it over. No account managers, no juniors you never meet.</p></Reveal>
             <Reveal delay={0.1}><p>Most of my clients have been running for years and have a few jobs that eat their week: copying data between systems, chasing paperwork, building reports by hand. I find those jobs, build something that does them properly, and make sure your team can run it without me.</p></Reveal>
             <Reveal className="teams">
               <p className="label">Teams I’ve worked with</p>
@@ -263,7 +260,7 @@ export function About() {
             <Reveal className="side-projects">
               <p className="label">Things I’ve built in my own time</p>
               <ul>{["DocuChat AI", "CodeSentinel AI", "HealthScribe AI", "BaatCheet", "CodeAtlas", "Autopilot Pro", "StudyFlow", "DocConverter Pro", "Learn RAG from Basics"].map((x) => <li key={x}>{x}</li>)}</ul>
-              <p style={{ fontSize: ".95rem", marginTop: 12, color: "var(--mute)" }}>More than 14 side projects in AI, web and mobile. <a className="link" href={site.oldPortfolio} target="_blank" rel="noopener noreferrer">See the full list</a></p>
+              <p style={{ fontSize: ".93rem", marginTop: 12, color: "var(--mute)" }}>More than 14 side projects in AI, web and mobile. <a className="link" href={site.oldPortfolio} target="_blank" rel="noopener noreferrer">See the full list</a></p>
             </Reveal>
           </div>
         </div>
@@ -298,7 +295,7 @@ export function RiskFree() {
     <section className="promise" aria-labelledby="promise-h">
       <div className="wrap">
         <div className="promise__head">
-          <Reveal><p className="eyebrow" style={{ color: "#9a968c" }}>Start without the risk</p></Reveal>
+          <Reveal><p className="eyebrow">Start without the risk</p></Reveal>
           <Reveal delay={0.06}><h2 id="promise-h">Try it first. <em>Pay when it works.</em></h2></Reveal>
         </div>
         <div className="promise__g">
@@ -321,9 +318,9 @@ export function RiskFree() {
 
 export function Process() {
   return (
-    <section className="sec" id="process" style={{ paddingTop: 0 }}>
+    <section className="sec" id="process">
       <div className="wrap">
-        <SectionHead no="05" name="Process" title="How a project runs." text="I start with how the work gets done today, not with software." />
+        <SectionHead no="05" name="How I work" title="Forward deployed, start to finish." text="I start inside your business, with how the work gets done today, not with software." />
         <div className="steps">
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
@@ -349,11 +346,11 @@ export function Fit() {
         <Reveal className="fit">
           <div>
             <h3>A good fit if</h3>
-            <ul>{["You run a business of any size and something repetitive eats hours every week", "You use tools like Xero, ServiceM8, Microsoft 365 or Google Workspace and want them joined up", "You want AI that does real work, with a person still in charge", "You want to own what gets built"].map((x) => <li key={x}><i>✓</i>{x}</li>)}</ul>
+            <ul>{["You run a small or mid-size business and something repetitive eats hours every week", "You use tools like Xero, ServiceM8, Microsoft 365 or Google Workspace and want them joined up", "You want AI that does real work, with a person still in charge", "You want to own what gets built"].map((x) => <li key={x}><i>✓</i>{x}</li>)}</ul>
           </div>
           <div className="no">
             <h3>Probably not if</h3>
-            <ul>{["You want AI to make final decisions with no one checking", "You need a large agency team with daily meetings", "You want a quick template site with no tracking or follow-through", "You want the cheapest build possible, with no testing, guides or handover"].map((x) => <li key={x}><i>✕</i>{x}</li>)}</ul>
+            <ul>{["You want AI to make final decisions with no one checking", "You need a large agency team with daily meetings", "You want a quick template site with no tracking or follow-through", "The process isn’t clear yet, even to your own team. We can start there, but it’s a different job"].map((x) => <li key={x}><i>✕</i>{x}</li>)}</ul>
           </div>
         </Reveal>
       </div>
@@ -367,8 +364,8 @@ export function Footer() {
       <div className="wrap">
         <div className="foot__top">
           <div>
-            <p className="fh foot__status"><i className="dot" />Available for new projects</p>
-            <p>AI automation, agentic AI, dashboards, websites and apps for growing businesses.</p>
+            <p className="fh">Sharjeel Saleem</p>
+            <p>Forward deployed AI engineer. AI agents, automation, dashboards, websites and apps for growing businesses.</p>
             <p style={{ marginTop: 10 }}><Clock /></p>
           </div>
           <div>
@@ -384,10 +381,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <Link className="foot__cta" href="/#contact">
-          <span className="foot__cta-k">Got work that eats your week?</span>
-          <span className="foot__cta-t"><span><span className="foot__cta-l1">Let’s </span>automate it</span><span className="foot__cta-ar" aria-hidden="true">→</span></span>
-        </Link>
+        <div className="foot__word" aria-hidden="true">Sharjeel Saleem</div>
         <div className="foot__base">
           <span>© {new Date().getFullYear()} Sharjeel Saleem · <Link href="/privacy">Privacy</Link></span>
           <span>Client names, logos and screens belong to their owners and are shown as examples of my work. Claude and Anthropic are trademarks of Anthropic PBC. This site isn’t affiliated with or endorsed by Anthropic.</span>

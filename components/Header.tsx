@@ -21,12 +21,6 @@ export default function Header({ home = true }: { home?: boolean }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
   const href = (id: string) => (home ? `#${id}` : `/#${id}`);
-  // On the home page sections are in-page anchors; elsewhere, navigate in the app instead of reloading it.
-  const nav = (id: string, children: React.ReactNode, className?: string, isCurrent = false) => {
-    const key = id + (className ?? "");
-    const props = { className, "aria-current": isCurrent ? ("true" as const) : undefined, onClick: () => setOpen(false) };
-    return home ? <a key={key} href={href(id)} {...props}>{children}</a> : <Link key={key} href={href(id)} {...props}>{children}</Link>;
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -57,15 +51,23 @@ export default function Header({ home = true }: { home?: boolean }) {
           </span>
           <span>
             <b>Sharjeel Saleem</b>
-            <small>AI automation · Claude Certified</small>
+            <small>Forward Deployed AI Engineer</small>
           </span>
         </Link>
         <nav className={`nav${open ? " is-open" : ""}`} id="site-nav" aria-label="Sections">
-          {NAV.map(([id, label]) => nav(id, label, undefined, current === id))}
-          {nav("contact", "Let’s talk →", "nav__cta")}
+          {NAV.map(([id, label]) => (
+            <a key={id} href={href(id)} aria-current={current === id ? "true" : undefined} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a className="nav__cta" href={href("contact")} onClick={() => setOpen(false)}>
+            Let’s talk →
+          </a>
         </nav>
         <div className="hdr__right">
-          {nav("contact", <>Let’s talk <span className="ar">→</span></>, "btn btn--ghost hdr__cta")}
+          <a className="btn btn--ghost hdr__cta" href={href("contact")}>
+            Let’s talk <span className="ar">→</span>
+          </a>
           <button className="menu-btn" type="button" aria-expanded={open} aria-controls="site-nav" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
             <i />
             <i />

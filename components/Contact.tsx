@@ -84,7 +84,7 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
             <span className="contact__av"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="56px" style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
             <div>
               <b>Sharjeel Saleem</b>
-              <span>AI automation engineer · Islamabad</span>
+              <span>Forward deployed AI engineer · Islamabad</span>
             </div>
           </div>
           <div className="contact__alt">
