@@ -73,7 +73,7 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
       <div className="wrap contact__g">
         <div className="contact__l">
           <h2>Tell me what’s eating <em>your week.</em></h2>
-          <p className="contact__lead">A few lines is enough. I’ll reply personally, and if it isn’t worth building, I’ll say so.</p>
+          <p className="contact__lead">A few lines is enough. I reply personally within one working day, and if it isn’t worth building, I’ll say so.</p>
           <ol className="contact__steps">
             <li><b>1</b><span>Send a short brief</span></li>
             <li><b>2</b><span>We talk for 20 minutes</span></li>

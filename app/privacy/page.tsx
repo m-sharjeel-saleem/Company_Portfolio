@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Sections";
 import { site } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Privacy", description: "How this site handles your details.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = {
+  title: "Privacy",
+  description: "How this site handles your details: what is collected when you send a brief or message me, why, where it is stored and your rights.",
+  alternates: { canonical: "/privacy" },
+  openGraph: og("/privacy", "Privacy · Sharjeel Saleem", "How this site handles your details."),
+};
 
 const updated = "21 December 2026";
 

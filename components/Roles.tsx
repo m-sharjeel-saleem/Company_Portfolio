@@ -41,7 +41,7 @@ export default function Roles({ roles }: { roles: Role[] }) {
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={r.title}
           className="pane"
@@ -53,7 +53,7 @@ export default function Roles({ roles }: { roles: Role[] }) {
         >
           <div>
             <span className="pane__k">0{i + 1} / 0{roles.length}</span>
-            <h3>{r.title}</h3>
+            <h2 className="pane__t">{r.title}</h2>
             <p className="hand">{r.sub}</p>
           </div>
           <p className="pane__d">{r.description}</p>

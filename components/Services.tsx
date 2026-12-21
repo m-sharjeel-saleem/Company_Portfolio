@@ -45,7 +45,7 @@ export default function Services({ services, proof }: { services: Service[]; pro
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={s.title}
           className="pane"

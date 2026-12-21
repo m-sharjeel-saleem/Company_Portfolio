@@ -1,18 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { engagements, impact, pricing, projects, promises, site, steps, type Project, whatsappLink, words } from "@/lib/content";
+import { engagements, impact, projects, promises, site, steps, type Project, whatsappLink, words } from "@/lib/content";
 import Reveal from "./Reveal";
 import HeroTitle from "./HeroTitle";
 import CountUp from "./CountUp";
 import Clock from "./Clock";
 import Pipeline from "./Pipeline";
 
-export function SectionHead({ no, name, title, text }: { no: string; name: string; title: string; text?: string }) {
+export function SectionHead({ no, name, title, text, as: H = "h2", still = false }: { no: string; name: string; title: string; text?: string; as?: "h1" | "h2"; still?: boolean }) {
+  // `still` renders without the scroll fade, for headings at the top of a page that must show at once.
+  const R = still ? ({ className, children }: { className: string; delay?: number; children: React.ReactNode }) => <div className={className}>{children}</div> : Reveal;
   return (
     <div className={`sh${text ? "" : " sh--solo"}`}>
-      <Reveal className="sh__k"><span className="no">{no}</span><span className="nm">{name}</span></Reveal>
-      <Reveal delay={0.06} className="sh__h"><h2>{title}</h2></Reveal>
-      {text && <Reveal delay={0.12} className="sh__p"><p>{text}</p></Reveal>}
+      <R className="sh__k"><span className="no">{no}</span><span className="nm">{name}</span></R>
+      <R delay={0.06} className="sh__h"><H>{title}</H></R>
+      {text && <R delay={0.12} className="sh__p"><p>{text}</p></R>}
     </div>
   );
 }
@@ -49,7 +51,7 @@ export function Hero() {
           <Reveal delay={0.18}><CountUp value={100} suffix="%" /><span>yours: code, accounts, data and design assets in your name</span></Reveal>
         </div>
         <ul className="assure">
-          <li><b>Australian hours</b>Your working day, covered</li>
+          <li><b>Australian overlap</b>Calls in your afternoon</li>
           <li><b>Data stays local</b>Australian regions where needed</li>
           <li><b>Written scope</b>Agreed before work starts</li>
           <li><b>Weekly updates</b>In writing, every week</li>
@@ -191,7 +193,7 @@ export function WorkWall() {
           ))}
         </div>
         <div className="wall__note">
-          <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call.</p>
+          <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call. Based in Australia? See <Link className="link" href="/ai-automation-australia">AI automation for Australian businesses</Link>.</p>
           <a className="btn btn--acc" href="#contact">Book a free automation audit <span className="ar">→</span></a>
         </div>
       </div>
@@ -272,7 +274,7 @@ export function Engage() {
   return (
     <section className="sec" id="engage" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <SectionHead no="04" name="Work with me" title="Four ways to work together." text="Start small, or bring me in for the long run. Every price is fixed and agreed in writing before work starts." />
+        <SectionHead no="04" name="Work with me" title="Four ways to work together." text="Start small, or bring me in for the long run. Scope and cost are agreed in writing before any work starts." />
         <div className="eng">
           {engagements.map((e, i) => (
             <Reveal as="article" key={e.title} delay={i * 0.06} className={e.dark ? "is-dark" : undefined}>
@@ -284,15 +286,6 @@ export function Engage() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="pricing__h">
-          <h3>How pricing works</h3>
-          {site.priceFrom ? <span>Fixed-scope projects from {site.priceFrom}, excl. GST</span> : <span>No hourly billing and no surprise invoices</span>}
-        </Reveal>
-        <Reveal className="pricing">
-          {pricing.map(([t, d]) => (
-            <div key={t}><b>{t}</b><p>{d}</p></div>
-          ))}
-        </Reveal>
       </div>
     </section>
   );

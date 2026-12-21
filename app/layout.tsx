@@ -20,10 +20,10 @@ const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", dis
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Sharjeel Saleem · Forward Deployed AI Engineer for Growing Businesses", template: "%s · Sharjeel Saleem" },
-  description: "Forward deployed AI engineer and Claude Certified Architect. I work inside your team and build AI agents, business automations, dashboards and websites for small and mid-size businesses, working remotely with Australia, the Netherlands, Belgium, the UK and the US. Fixed price, built in your accounts.",
+  description: "Forward deployed AI engineer and Claude Certified Architect. I build AI agents and automations inside your team, in your own accounts, at a fixed price.",
   keywords: ["forward deployed engineer", "forward deployed AI engineer", "AI automation engineer", "AI automation consultant", "Claude Certified Architect", "AI agent developer", "business process automation", "n8n developer", "Make automation", "AI automation Australia", "AI automation Netherlands", "freelance AI engineer"],
   authors: [{ name: "Sharjeel Saleem", url: site.linkedin }],
-  openGraph: { type: "website", siteName: "Sharjeel Saleem", locale: "en_AU" },
+  openGraph: { type: "website", siteName: "Sharjeel Saleem", locale: "en_AU", url: "/" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
   verification: {
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Sharjeel Saleem",
-    description: metadata.description,
+    description: "Forward deployed AI engineer and Claude Certified Architect building AI agents, business automations, dashboards, websites and apps for small and mid-size businesses. Works remotely with Australia, the Netherlands, Belgium, the UK and the US.",
     url: site.url,
     image: `${site.url}/sharjeel.jpg`,
     areaServed: ["Australia", "Netherlands", "Belgium", "United Kingdom", "United States", "Singapore", "Sri Lanka", "United Arab Emirates", "Pakistan"],

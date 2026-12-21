@@ -9,6 +9,8 @@ import { faqGroups, needs, projects, services, site, whatsappLink } from "@/lib/
 const proof = Object.fromEntries(projects.map((p) => [p.slug, { slug: p.slug, name: p.name, meta: `${p.place.split(",")[0]} · ${p.kind}` }]));
 import { About, CertBand, Engage, Fit, Footer, Hero, Impact, Logos, Process, RiskFree, SectionHead, WorkWall, Words } from "@/components/Sections";
 
+const siteLd = { "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: "heysharry.dev", url: site.url };
+
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -59,6 +61,7 @@ export default function Home() {
               </aside>
               <Faq groups={faqGroups} />
               <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
             </div>
           </div>
         </section>

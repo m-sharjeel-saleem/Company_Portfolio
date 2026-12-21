@@ -42,6 +42,7 @@ export async function sendBrief(input: unknown): Promise<SendResult> {
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!key || !to || !from) return { ok: false, reason: "not-configured" };
 
+  const oneLine = (v: string) => v.replace(/[\r\n\t]+/g, " ").trim();
   const text = [
     `Name: ${b.name}`,
     `Email: ${b.email}`,
@@ -54,7 +55,7 @@ export async function sendBrief(input: unknown): Promise<SendResult> {
 
   try {
     const resend = new Resend(key);
-    const { error } = await resend.emails.send({ from, to, replyTo: b.email, subject: `New brief from ${b.name}${b.business ? `, ${b.business}` : ""}`, text });
+    const { error } = await resend.emails.send({ from, to, replyTo: b.email, subject: `New brief from ${oneLine(b.name)}${b.business ? `, ${oneLine(b.business)}` : ""}`, text });
     return error ? { ok: false, reason: "failed" } : { ok: true };
   } catch {
     return { ok: false, reason: "failed" };

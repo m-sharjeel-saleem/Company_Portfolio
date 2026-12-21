@@ -6,7 +6,8 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import ShotTabs from "@/components/ShotTabs";
 import { Footer } from "@/components/Sections";
-import { bySlug, projects } from "@/lib/content";
+import { bySlug, projects, site } from "@/lib/content";
+import { breadcrumbLd, clampDescription, og } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) return {};
-  return { title: `${p.name} case study`, description: `${p.lead} ${p.after}`, alternates: { canonical: `/work/${p.slug}` } };
+  const title = `${p.name} case study`;
+  const description = clampDescription(`${p.lead} ${p.after}`);
+  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: og(`/work/${p.slug}`, `${title} · Sharjeel Saleem`, description, "article") };
 }
 
 export default async function CasePage({ params }: Props) {
@@ -102,6 +105,25 @@ export default async function CasePage({ params }: Props) {
             <span aria-hidden="true">→</span>
           </div>
         </Link>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              breadcrumbLd([["Home", "/"], ["Work", "/#work"], [p.name, `/work/${p.slug}`]]),
+              {
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                name: `${p.name} case study`,
+                headline: p.lead,
+                description: `${p.lead} ${p.after}`,
+                about: p.kind,
+                locationCreated: p.place,
+                author: { "@type": "Person", name: "Sharjeel Saleem", url: site.url },
+                url: `${site.url}/work/${p.slug}`,
+              },
+            ]),
+          }}
+        />
       </main>
       <Footer />
     </>
