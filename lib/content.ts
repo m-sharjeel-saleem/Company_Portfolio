@@ -396,7 +396,7 @@ export const roles: Role[] = [
   },
   {
     title: "Claude Automation Engineer",
-    sub: "Certified by Anthropic",
+    sub: "Claude Certified Architect",
     description: "Claude is my main tool. I build with the Claude API, tool use and MCP, and set up Claude for teams so it works with their own systems safely.",
     hire: ["Claude API apps and agents with tool use", "MCP servers that connect Claude to your tools", "Claude for your team: projects, skills and workflows", "Prompt caching and batch jobs to cut cost", "Guardrails and human approval steps"],
     firstJob: "An agent that reads incoming documents and files them, with a person approving the odd ones.",

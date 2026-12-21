@@ -47,7 +47,7 @@ export function Hero() {
         <div className="facts">
           <Reveal><CountUp value={9} /><span>live projects for real businesses</span></Reveal>
           <Reveal delay={0.06}><CountUp value={6} /><span>countries: {site.countries.join(", ").replace(/, ([^,]*)$/, " and $1")}</span></Reveal>
-          <Reveal delay={0.12} className="is-red"><b>Claude</b><span>Certified Architect, issued by Anthropic. <a className="link" href={site.credly} target="_blank" rel="noopener noreferrer">Verify</a></span></Reveal>
+          <Reveal delay={0.12} className="is-red"><b>Claude</b><span>Certified Architect – Foundations, issued by Anthropic. <a className="link" href={site.credly} target="_blank" rel="noopener noreferrer">Verify</a></span></Reveal>
           <Reveal delay={0.18}><CountUp value={100} suffix="%" /><span>yours: code, accounts, data and design assets in your name</span></Reveal>
         </div>
         <ul className="assure">
@@ -125,7 +125,7 @@ export function CertBand() {
       <span className="cert__ring" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="cert__l">
-          <span className="cert__badge">Issued by Anthropic</span>
+          <span className="cert__badge">Foundations · issued by Anthropic</span>
           <h2>Claude Certified<br /><span>Architect.</span></h2>
         </Reveal>
         <Reveal className="cert__r" delay={0.1}>

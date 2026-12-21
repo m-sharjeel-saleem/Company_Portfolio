@@ -53,17 +53,18 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    const elsewhere = whatsapp ? "send it on WhatsApp instead" : contactEmail ? `email it to ${contactEmail}` : "message me on LinkedIn";
     start(async () => {
       const r = await sendBrief({ name, email, business, needs, pain, website: hp });
       if (r.ok) {
         setSent(true);
         track("brief_sent");
-        setFlash({ text: "Thanks. Your brief is with me and I’ll reply by email." });
+        setFlash({ text: "Thanks. Your brief is with me, and I’ll reply by email within one working day." });
       } else if (r.reason === "invalid") setFlash({ text: r.message, err: true });
-      else if (r.reason === "rate-limited") setFlash({ text: "That’s a few in a row. Please try again in a few minutes, or message me on LinkedIn.", err: true });
+      else if (r.reason === "rate-limited") setFlash({ text: `That’s a few in a row. Please try again in a few minutes, or ${elsewhere}.`, err: true });
       else {
         const ok = await copy();
-        setFlash({ text: ok ? "Email isn’t set up yet, so I copied your message. Paste it into LinkedIn." : "Please message me on LinkedIn for now." });
+        setFlash({ text: ok ? `That didn’t send, sorry. I copied your message, so you can ${elsewhere}.` : `That didn’t send, sorry. Please ${elsewhere}.`, err: true });
       }
     });
   };
@@ -77,7 +78,7 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
           <ol className="contact__steps">
             <li><b>1</b><span>Send a short brief</span></li>
             <li><b>2</b><span>We talk for 20 minutes</span></li>
-            <li><b>3</b><span>You get a free written plan</span></li>
+            <li><b>3</b><span>You get a free written list of what to automate first</span></li>
           </ol>
           <div className="contact__me">
             <div>
