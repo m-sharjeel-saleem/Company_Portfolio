@@ -346,11 +346,11 @@ export function Fit() {
         <Reveal className="fit">
           <div>
             <h3>A good fit if</h3>
-            <ul>{["You run a small or mid-size business and something repetitive eats hours every week", "You use tools like Xero, ServiceM8, Microsoft 365 or Google Workspace and want them joined up", "You want AI that does real work, with a person still in charge", "You want to own what gets built"].map((x) => <li key={x}><i>✓</i>{x}</li>)}</ul>
+            <ul>{["You run a business of any size and something repetitive eats hours every week", "You use tools like Xero, ServiceM8, Microsoft 365 or Google Workspace and want them joined up", "You want AI that does real work, with a person still in charge", "You want to own what gets built"].map((x) => <li key={x}><i>✓</i>{x}</li>)}</ul>
           </div>
           <div className="no">
             <h3>Probably not if</h3>
-            <ul>{["You want AI to make final decisions with no one checking", "You need a large agency team with daily meetings", "You want a quick template site with no tracking or follow-through", "The process isn’t clear yet, even to your own team. We can start there, but it’s a different job"].map((x) => <li key={x}><i>✕</i>{x}</li>)}</ul>
+            <ul>{["You want AI to make final decisions with no one checking", "You need a large agency team with daily meetings", "You want a quick template site with no tracking or follow-through", "You want the cheapest build possible, with no testing, guides or handover"].map((x) => <li key={x}><i>✕</i>{x}</li>)}</ul>
           </div>
         </Reveal>
       </div>
@@ -364,7 +364,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot__top">
           <div>
-            <p className="fh">Sharjeel Saleem</p>
+            <p className="fh foot__status"><i className="dot" />Available for new projects</p>
             <p>Forward deployed AI engineer. AI agents, automation, dashboards, websites and apps for growing businesses.</p>
             <p style={{ marginTop: 10 }}><Clock /></p>
           </div>
@@ -381,7 +381,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="foot__word" aria-hidden="true">Sharjeel Saleem</div>
+        <Link className="foot__cta" href="/#contact">
+          <span className="foot__cta-k">Got work that eats your week?</span>
+          <span className="foot__cta-t"><span><span className="foot__cta-l1">Let’s </span>automate it</span><span className="foot__cta-ar" aria-hidden="true">→</span></span>
+        </Link>
         <div className="foot__base">
           <span>© {new Date().getFullYear()} Sharjeel Saleem · <Link href="/privacy">Privacy</Link></span>
           <span>Client names, logos and screens belong to their owners and are shown as examples of my work. Claude and Anthropic are trademarks of Anthropic PBC. This site isn’t affiliated with or endorsed by Anthropic.</span>

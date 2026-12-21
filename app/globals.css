@@ -27,6 +27,8 @@
 }
 
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+/* Sections reached by #link land below the fixed header. */
+[id] { scroll-margin-top: 76px; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -522,7 +524,16 @@ img { max-width: 100%; }
 .foot a { color: #d3d6db; text-decoration: none; }
 .foot a:hover { color: #fff; }
 .foot ul { display: grid; gap: 6px; }
-.foot__word { font-weight: 900; font-stretch: 70%; font-size: clamp(3.4rem, 14.2vw, 13rem); line-height: 0.78; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px #2f3238; white-space: nowrap; user-select: none; padding-bottom: 8px; }
+.foot__status { display: inline-flex; align-items: center; gap: 10px; }
+.foot__status .dot { background: var(--ok-on-dark); }
+.foot__cta { display: grid; gap: 14px; padding-block: clamp(28px, 4vw, 52px) clamp(24px, 3vw, 40px); border-top: 1px solid #262930; text-decoration: none; }
+.foot__cta-k { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; font-stretch: 100%; color: #8b8f97; }
+.foot .foot__cta-t { display: flex; align-items: baseline; justify-content: space-between; gap: 0.2em; font-weight: 900; font-stretch: 70%; font-size: clamp(3rem, 11.5vw, 11rem); line-height: 0.84; letter-spacing: -0.045em; color: transparent; -webkit-text-stroke: 1.5px #5a5e66; transition: color 0.45s var(--ease), -webkit-text-stroke-color 0.45s var(--ease); }
+.foot__cta-ar { -webkit-text-stroke: 0; color: var(--red-on-dark); font-stretch: 100%; font-weight: 400; transition: transform 0.45s var(--ease); }
+.foot__cta:hover .foot__cta-t, .foot__cta:focus-visible .foot__cta-t { color: #fff; -webkit-text-stroke-color: #fff; }
+.foot__cta:hover .foot__cta-ar, .foot__cta:focus-visible .foot__cta-ar { transform: translateX(0.12em); }
+@media (prefers-reduced-motion: reduce) { .foot__cta-t, .foot__cta-ar { transition: none; } }
+@media (max-width: 640px) { .foot .foot__cta-t { display: block; font-size: 15vw; line-height: 0.9; } .foot__cta-t > span { white-space: nowrap; } .foot__cta-l1 { display: block; } .foot__cta-ar { margin-left: 0.15em; } }
 .foot__base { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 18px 30px; border-top: 1px solid #262930; font-size: 0.85rem; }
 @media (max-width: 860px) { .foot__top > div { grid-column: 1 / -1 !important; } }
 
