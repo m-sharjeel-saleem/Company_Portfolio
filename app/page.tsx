@@ -8,7 +8,6 @@ import { faqGroups, needs, projects, roles, services, site } from "@/lib/content
 
 const proof = Object.fromEntries(projects.map((p) => [p.slug, { slug: p.slug, name: p.name, meta: `${p.place.split(",")[0]} · ${p.kind}` }]));
 import { About, CertBand, Engage, Fit, Footer, Hero, Impact, Logos, Process, RiskFree, SectionHead, WorkWall, Words } from "@/components/Sections";
-import Image from "next/image";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -54,7 +53,6 @@ export default function Home() {
             <div className="faq">
               <aside className="faq__aside">
                 <div className="ask">
-                  <span className="ask__pic"><Image src="/sharjeel.jpg" alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
                   <p className="ask__t">Still have a question?</p>
                   <p>Ask me directly. I read and answer every message myself.</p>
                   <a className="btn" href="#contact">Ask me <span className="ar">→</span></a>

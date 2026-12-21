@@ -618,3 +618,8 @@ img { max-width: 100%; }
 
 /* links inside text must not rely on colour alone */
 a[href="/privacy"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Logo mark and the photo-free spots */
+.mark { display: block; flex: none; border-radius: 12px; }
+.me { border-left: 2px solid var(--red); padding-left: 14px; }
+.contact__me { border-left: 2px solid var(--red-on-dark); padding-left: 14px; }

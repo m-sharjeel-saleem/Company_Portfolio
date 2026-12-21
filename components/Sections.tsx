@@ -35,7 +35,6 @@ export function Hero() {
               <a className="btn btn--ghost" href="#work">See the work</a>
             </Reveal>
             <Reveal className="me" delay={0.6}>
-              <span className="me__pic"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="52px" priority style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
               <p><b>Sharjeel Saleem</b>You talk to the person who builds it.</p>
             </Reveal>
           </div>

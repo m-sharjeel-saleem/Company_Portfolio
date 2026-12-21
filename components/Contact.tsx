@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { sendBrief } from "@/app/actions";
@@ -81,7 +80,6 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
             <li><b>3</b><span>You get a free written plan</span></li>
           </ol>
           <div className="contact__me">
-            <span className="contact__av"><Image src="/sharjeel.jpg" alt="Sharjeel Saleem" fill sizes="56px" style={{ objectFit: "cover", objectPosition: "50% 18%" }} /></span>
             <div>
               <b>Sharjeel Saleem</b>
               <span>Forward deployed AI engineer · Islamabad</span>

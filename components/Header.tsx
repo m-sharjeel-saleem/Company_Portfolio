@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import Mark from "./Mark";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -51,10 +51,7 @@ export default function Header({ home = true }: { home?: boolean }) {
     <header className={`hdr${scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap hdr__in">
         <Link className="brand" href="/">
-          <span className="brand__pic">
-            <Image src="/sharjeel.jpg" alt="" width={84} height={84} priority />
-            <i className="brand__on" aria-hidden="true" />
-          </span>
+          <Mark />
           <span>
             <b>Sharjeel Saleem</b>
             <small>Forward Deployed AI Engineer</small>
