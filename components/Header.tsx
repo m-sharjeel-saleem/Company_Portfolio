@@ -6,7 +6,6 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 
 const NAV = [
-  ["roles", "Hire me"],
   ["services", "Services"],
   ["work", "Work"],
   ["about", "About"],
@@ -14,7 +13,7 @@ const NAV = [
   ["faq", "FAQ"],
 ] as const;
 
-export default function Header({ home = true }: { home?: boolean }) {
+export default function Header({ home = true, page }: { home?: boolean; page?: "hire" }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
@@ -58,11 +57,12 @@ export default function Header({ home = true }: { home?: boolean }) {
           </span>
         </Link>
         <nav className={`nav${open ? " is-open" : ""}`} id="site-nav" aria-label="Sections">
+          <Link href="/hire" aria-current={page === "hire" ? "page" : undefined} onClick={() => setOpen(false)}>Hire me</Link>
           {NAV.map(([id, label]) => nav(id, label, undefined, current === id))}
-          {nav("contact", "Let’s talk →", "nav__cta")}
+          {nav("contact", "Book a free audit →", "nav__cta")}
         </nav>
         <div className="hdr__right">
-          {nav("contact", <>Let’s talk <span className="ar">→</span></>, "btn btn--ghost hdr__cta")}
+          {nav("contact", <>Book a free audit <span className="ar">→</span></>, "btn btn--ghost hdr__cta")}
           <button className="menu-btn" type="button" aria-expanded={open} aria-controls="site-nav" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
             <i />
             <i />

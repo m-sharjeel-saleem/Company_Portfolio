@@ -20,12 +20,16 @@ const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", dis
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Sharjeel Saleem · Forward Deployed AI Engineer for Growing Businesses", template: "%s · Sharjeel Saleem" },
-  description: "Forward deployed AI engineer and Claude Certified Architect. I work inside your team and build AI agents, business automations, dashboards and websites for small and mid-size businesses in Australia, the Netherlands, Belgium, the UK and the US. Fixed price, built in your accounts.",
+  description: "Forward deployed AI engineer and Claude Certified Architect. I work inside your team and build AI agents, business automations, dashboards and websites for small and mid-size businesses, working remotely with Australia, the Netherlands, Belgium, the UK and the US. Fixed price, built in your accounts.",
   keywords: ["forward deployed engineer", "forward deployed AI engineer", "AI automation engineer", "AI automation consultant", "Claude Certified Architect", "AI agent developer", "business process automation", "n8n developer", "Make automation", "AI automation Australia", "AI automation Netherlands", "freelance AI engineer"],
   authors: [{ name: "Sharjeel Saleem", url: site.linkedin }],
   openGraph: { type: "website", siteName: "Sharjeel Saleem", locale: "en_AU" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1, viewportFit: "cover" };
@@ -41,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     areaServed: ["Australia", "Netherlands", "Belgium", "United Kingdom", "United States", "Singapore", "Sri Lanka", "United Arab Emirates", "Pakistan"],
     serviceType: ["AI automation", "AI agent development", "Business process automation", "Dashboards and reporting", "Website development", "Mobile app development"],
     sameAs: [site.linkedin, site.credly, site.github],
+    ...(site.email ? { email: site.email } : {}),
+    ...(site.whatsapp ? { telephone: site.whatsapp } : {}),
     founder: {
       "@type": "Person",
       name: "Sharjeel Saleem",

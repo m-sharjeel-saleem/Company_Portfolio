@@ -1,10 +1,10 @@
 import Header from "@/components/Header";
-import Roles from "@/components/Roles";
+import Link from "next/link";
 import Services from "@/components/Services";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Reveal from "@/components/Reveal";
-import { faqGroups, needs, projects, roles, services, site } from "@/lib/content";
+import { faqGroups, needs, projects, services, site, whatsappLink } from "@/lib/content";
 
 const proof = Object.fromEntries(projects.map((p) => [p.slug, { slug: p.slug, name: p.name, meta: `${p.place.split(",")[0]} · ${p.kind}` }]));
 import { About, CertBand, Engage, Fit, Footer, Hero, Impact, Logos, Process, RiskFree, SectionHead, WorkWall, Words } from "@/components/Sections";
@@ -24,17 +24,14 @@ export default function Home() {
         <Logos />
         <Impact />
 
-        <section className="sec" id="roles">
-          <div className="wrap">
-            <SectionHead no="00" name="Hire me as" title="One engineer. Seven ways to hire me." text="Embed me in your team as a forward deployed engineer, or pick the single role you need." />
-            <Reveal><Roles roles={roles} /></Reveal>
-          </div>
-        </section>
-
-        <section className="sec" id="services" style={{ paddingTop: 0 }}>
+        <section className="sec" id="services">
           <div className="wrap">
             <SectionHead no="01" name="Services" title="AI automation first. Everything around it too." text="AI agents and automation are the core. Dashboards, websites and apps are how they reach your team and your customers." />
             <Reveal><Services services={services} proof={proof} /></Reveal>
+            <Reveal className="hire-strip">
+              <p>Hiring for a role instead? Forward deployed AI engineer, AI engineer, automation, voice AI, full-stack or tracking.</p>
+              <Link className="link" href="/hire">See the seven roles →</Link>
+            </Reveal>
           </div>
         </section>
 
@@ -56,6 +53,7 @@ export default function Home() {
                   <p className="ask__t">Still have a question?</p>
                   <p>Ask me directly. I read and answer every message myself.</p>
                   <a className="btn" href="#contact">Ask me <span className="ar">→</span></a>
+                  {whatsappLink() && <a className="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp me <span className="ar">↗</span></a>}
                   <a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">Or message me on LinkedIn ↗</a>
                 </div>
               </aside>
@@ -65,7 +63,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Contact needs={needs} linkedin={site.linkedin} booking={site.booking || undefined} email={site.email || undefined} />
+        <Contact needs={needs} linkedin={site.linkedin} booking={site.booking || undefined} email={site.email || undefined} whatsapp={whatsappLink() || undefined} />
       </main>
       <Footer />
     </>

@@ -6,14 +6,32 @@ export const site = {
   credly: "https://www.credly.com/badges/cda40ef1-8a06-4e10-b01a-b61c5cc83201",
   oldPortfolio: "https://muhammad-sharjeel-portfolio.netlify.app/",
   github: "https://github.com/m-sharjeel-saleem",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sharry00010@gmail.com",
   booking: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
+  /** WhatsApp number in international format, digits only after the +. */
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+923233173213",
+  /** Optional: a starting price such as "A$2,000". Leave empty to keep prices off the site. */
+  priceFrom: process.env.NEXT_PUBLIC_PRICE_FROM ?? "",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
   ).replace(/\/$/, ""),
   countries: ["Australia", "the Netherlands", "Singapore", "Sri Lanka", "the UAE", "Pakistan"],
 };
+
+/** wa.me link with a short pre-filled first message. */
+export function whatsappLink(text = "Hi Sharjeel, I found your site. I’d like to talk about automating part of my business.") {
+  const n = site.whatsapp.replace(/[^0-9]/g, "");
+  return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : "";
+}
+
+/** How pricing works, shown under the ways to work together. */
+export const pricing: [string, string][] = [
+  ["Automation audit", "Free. A 20-minute call and a written list of what’s worth automating."],
+  ["Projects", "One fixed price per job, agreed in writing before I start, paid by milestone."],
+  ["Running costs", "Billed straight to your own accounts, with no markup from me."],
+  ["Ongoing help", "A set number of days a month. Pause or stop any month."],
+];
 
 export type Media =
   | { type: "web"; shots: { src: string; label: string; url: string; alt: string }[]; caption?: string }

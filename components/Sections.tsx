@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { engagements, impact, projects, promises, site, steps, type Project, words } from "@/lib/content";
+import { engagements, impact, pricing, projects, promises, site, steps, type Project, whatsappLink, words } from "@/lib/content";
 import Reveal from "./Reveal";
 import HeroTitle from "./HeroTitle";
 import CountUp from "./CountUp";
@@ -192,7 +192,7 @@ export function WorkWall() {
         </div>
         <div className="wall__note">
           <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call.</p>
-          <a className="btn btn--acc" href="#contact">Talk about your project <span className="ar">→</span></a>
+          <a className="btn btn--acc" href="#contact">Book a free automation audit <span className="ar">→</span></a>
         </div>
       </div>
     </section>
@@ -272,7 +272,7 @@ export function Engage() {
   return (
     <section className="sec" id="engage" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <SectionHead no="04" name="Work with me" title="Four ways to work together." text="Start small, or bring me in for the long run. The price comes after a call, in writing." />
+        <SectionHead no="04" name="Work with me" title="Four ways to work together." text="Start small, or bring me in for the long run. Every price is fixed and agreed in writing before work starts." />
         <div className="eng">
           {engagements.map((e, i) => (
             <Reveal as="article" key={e.title} delay={i * 0.06} className={e.dark ? "is-dark" : undefined}>
@@ -284,6 +284,15 @@ export function Engage() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="pricing__h">
+          <h3>How pricing works</h3>
+          {site.priceFrom ? <span>Fixed-scope projects from {site.priceFrom}, excl. GST</span> : <span>No hourly billing and no surprise invoices</span>}
+        </Reveal>
+        <Reveal className="pricing">
+          {pricing.map(([t, d]) => (
+            <div key={t}><b>{t}</b><p>{d}</p></div>
+          ))}
+        </Reveal>
       </div>
     </section>
   );
@@ -308,7 +317,7 @@ export function RiskFree() {
         </div>
         <div className="promise__foot">
           <p>The promise covers the first milestone of a fixed-scope project, measured against the plan we both sign. It’s in addition to your rights under consumer law.</p>
-          <a className="btn btn--red" href="#contact">Book the free audit <span className="ar">→</span></a>
+          <a className="btn btn--red" href="#contact">Book a free automation audit <span className="ar">→</span></a>
         </div>
       </div>
     </section>
@@ -369,11 +378,13 @@ export function Footer() {
           </div>
           <div>
             <p className="fh">Pages</p>
-            <ul><li><Link href="/#roles">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
+            <ul><li><Link href="/hire">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/ai-automation-australia">AI automation in Australia</Link></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
           </div>
           <div>
             <p className="fh">Elsewhere</p>
             <ul>
+              {whatsappLink() && <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>}
+              {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
               <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
               <li><a href={site.credly} target="_blank" rel="noopener noreferrer">Claude certificate ↗</a></li>
               <li><a href={site.oldPortfolio} target="_blank" rel="noopener noreferrer">Side projects ↗</a></li>

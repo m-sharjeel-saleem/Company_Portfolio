@@ -105,7 +105,7 @@ img { max-width: 100%; }
 .nav { display: flex; justify-content: center; gap: 2px; font-weight: 600; font-size: 0.95rem; }
 .nav a { position: relative; padding: 8px 12px; text-decoration: none; color: var(--ink); }
 .nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: var(--ok); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
-.nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
+.nav a:hover::after, .nav a[aria-current="true"]::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
 .nav .nav__cta { display: none; }
 .hdr__right { display: flex; align-items: center; gap: 18px; }
 .hdr__cta { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; }
@@ -137,7 +137,9 @@ img { max-width: 100%; }
 .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .hero h1 { font-size: clamp(3.2rem, 10.4vw, 9.8rem); line-height: 0.86; letter-spacing: -0.048em; margin-top: clamp(28px, 4vw, 52px); }
 .hero h1 .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
-.hero h1 .ln > span { display: inline-block; will-change: transform; }
+.hero h1 .ln > span { display: inline-block; animation: ln-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes ln-rise { from { transform: translateY(105%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .ln > span { animation: none; } }
 .hero h1 em { font-style: normal; color: var(--red); }
 .hero__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); margin-top: clamp(30px, 4vw, 52px); align-items: start; }
 .hero__lead { grid-column: 1 / 6; display: grid; gap: 26px; }
@@ -623,3 +625,53 @@ a[href="/privacy"] { text-decoration: underline; text-underline-offset: 3px; }
 .mark { display: block; flex: none; border-radius: 12px; }
 .me { border-left: 2px solid var(--red); padding-left: 14px; }
 .contact__me { border-left: 2px solid var(--red-on-dark); padding-left: 14px; }
+
+/* WhatsApp and direct contact */
+.btn--wa { background: #0f7b4a; color: #fff; }
+.btn--wa::before { background: #fff; }
+.btn--wa:hover { color: var(--ink); }
+.contact__or { margin-top: 30px; font-size: 0.92rem; color: #979ba2; }
+.contact__or + .contact__alt { margin-top: 12px; }
+.contact__alt--links { margin-top: 16px; }
+.ask .btn--wa { margin-top: 10px; }
+
+/* Pages other than home */
+.sec--page { padding-top: clamp(120px, 14vw, 170px); }
+.crumbs--dark { color: var(--mute); margin-bottom: 26px; }
+.crumbs--dark a { color: var(--ink); }
+
+/* How pricing works */
+.pricing { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 22px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.pricing > div { padding: 22px 22px 24px; min-width: 0; }
+.pricing > div + div { border-left: 1px solid var(--line); }
+.pricing b { display: block; font-size: 1rem; margin-bottom: 6px; }
+.pricing p { font-size: 0.93rem; color: var(--mute); line-height: 1.5; }
+.pricing__h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-top: 34px; }
+.pricing__h h3 { font-size: 1.15rem; }
+.pricing__h span { font-size: 0.93rem; color: var(--mute); }
+@media (max-width: 900px) { .pricing { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pricing > div:nth-child(3) { border-left: 0; } .pricing > div:nth-child(n + 3) { border-top: 1px solid var(--line); } }
+@media (max-width: 520px) { .pricing { grid-template-columns: minmax(0, 1fr); } .pricing > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Link from home to the hire page */
+.hire-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 22px; padding: 18px 22px; border: 1px dashed var(--line); border-radius: var(--r); }
+.hire-strip p { color: var(--body); font-size: 0.97rem; min-width: 0; }
+
+/* Australia page */
+.au-hero { max-width: 980px; }
+.au-hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; font-weight: 900; font-stretch: 88%; }
+.au-hero__lead { margin-top: 22px; max-width: 62ch; font-size: 1.12rem; color: var(--body); }
+.au-hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.au-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.au-jobs > div { padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; min-width: 0; }
+.au-jobs b { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+.au-jobs p { color: var(--mute); font-size: 0.95rem; line-height: 1.5; }
+.au-tools { margin-top: 26px; }
+.au-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.au-work a { position: relative; display: block; height: 100%; padding: 22px 54px 22px 22px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--ink); text-decoration: none; transition: border-color 0.2s, transform 0.2s var(--ease); }
+.au-work a:hover { border-color: var(--ink); transform: translateY(-2px); }
+.au-work small { display: block; color: var(--mute); font-size: 0.85rem; }
+.au-work b { display: block; font-size: 1.2rem; margin: 4px 0 6px; }
+.au-work span { color: var(--body); font-size: 0.95rem; line-height: 1.45; }
+.au-work i { position: absolute; right: 22px; top: 22px; font-style: normal; font-weight: 800; }
+@media (max-width: 900px) { .au-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .au-jobs, .au-work { grid-template-columns: minmax(0, 1fr); } }

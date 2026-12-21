@@ -6,9 +6,9 @@ import { sendBrief } from "@/app/actions";
 import { PREFILL_EVENT, type Prefill } from "./prefill";
 import { scrollToId } from "./SmoothScroll";
 
-type Props = { needs: string[]; linkedin: string; booking?: string; email?: string };
+type Props = { needs: string[]; linkedin: string; booking?: string; email?: string; whatsapp?: string };
 
-export default function Contact({ needs: NEEDS, linkedin, booking, email: contactEmail }: Props) {
+export default function Contact({ needs: NEEDS, linkedin, booking, email: contactEmail, whatsapp }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [business, setBusiness] = useState("");
@@ -85,10 +85,14 @@ export default function Contact({ needs: NEEDS, linkedin, booking, email: contac
               <span>Forward deployed AI engineer · Islamabad</span>
             </div>
           </div>
+          <p className="contact__or">Prefer to talk straight away?</p>
           <div className="contact__alt">
-            <a className="link link--light" href={linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn ↗</a>
-            {booking && <a className="link link--light" href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a>}
-            {contactEmail && <span>{contactEmail}</span>}
+            {whatsapp && <a className="btn btn--wa" href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click")}>WhatsApp me <span className="ar">↗</span></a>}
+            {booking && <a className="btn btn--ghost-light" href={booking} target="_blank" rel="noopener noreferrer">Book a call ↗</a>}
+          </div>
+          <div className="contact__alt contact__alt--links">
+            {contactEmail && <a className="link link--light" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
+            <a className="link link--light" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
 

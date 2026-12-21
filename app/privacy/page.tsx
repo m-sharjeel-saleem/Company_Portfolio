@@ -5,7 +5,7 @@ import { site } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Privacy", description: "How this site handles your details.", alternates: { canonical: "/privacy" } };
 
-const updated = "4 December 2026";
+const updated = "21 December 2026";
 
 export default function Privacy() {
   return (
@@ -20,6 +20,7 @@ export default function Privacy() {
           <h2>What I collect</h2>
           <ul>
             <li><b>When you send a brief:</b> your name, email address, business name (if you give it), what you need, and your message.</li>
+            <li><b>When you message me on WhatsApp:</b> your phone number, name and what you send. WhatsApp is run by Meta under its own privacy policy.</li>
             <li><b>When you visit:</b> the hosting provider keeps standard technical logs, such as IP address and browser type, to run and protect the site.</li>
             <li><b>Analytics:</b> only if you accept them in the cookie notice. If you decline, no analytics cookies are set.</li>
           </ul>
