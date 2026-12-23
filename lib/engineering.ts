@@ -392,33 +392,45 @@ export const experiments: { name: string; what: string; group: string; stack: st
 
 export const experience = [
   {
+    role: "AI Developer, Full-Stack Engineering and Automation",
+    org: "Roar Global",
+    href: "https://roar.global/",
+    when: "Oct 2026 – now",
+    where: "Singapore, remote contract",
+    points: [
+      "Full-stack developer on CreatorFlow, a live Australian marketplace: the website, admin tools and creator mobile app.",
+      "Build AI automation that handles real business workflows from start to finish.",
+      "Connect language models and Claude-based agents to client operations.",
+    ],
+  },
+  {
     role: "AI Automation Engineer",
     org: "Apex AI",
-    when: "Mar 2026 – now",
-    where: "Remote, part-time",
+    when: "Apr 2026 – now",
+    where: "Sydney, part-time",
     points: [
-      "Design and run AI automations that connect language models to CRMs, marketing tools and data pipelines.",
-      "Build lead generation workflows that find, enrich and qualify prospects end to end.",
-      "Run daily production workflows on n8n, Make and custom Python and TypeScript, with monitoring and retries.",
+      "Design and ship agentic AI systems that automate business processes.",
+      "Build AI voice agents and conversational systems.",
+      "Automate day-to-day operations across several client accounts.",
     ],
   },
   {
     role: "Full-Stack AI Engineer",
     org: "Sideline Technologies",
     href: "https://sidelineagency.nl/",
-    when: "Jun 2025 – Feb 2026",
+    when: "Jul 2025 – Oct 2026",
     where: "Islamabad, on-site",
     points: [
-      "Shipped iOS, Android and web apps with OpenAI and Claude for Dutch and international clients.",
-      "Built agent pipelines with structured outputs, tool calling and Supabase retrieval.",
-      "Led prompt engineering enablement for a team of five.",
+      "Main Android developer in the team behind HockeyFood, Lulu, Trainingsmanager and House of Tennis, for Dutch sports clubs and coaches.",
+      "Delivered mobile and web products from planning to store release.",
+      "Built agent systems for task execution and automation.",
     ],
   },
   {
-    role: "Prompt Engineer",
+    role: "Applied AI Engineer, Conversational Systems and Automation",
     org: "ReactiveSpace",
-    when: "Apr 2025 – May 2025",
-    where: "Islamabad, contract",
+    when: "May 2025 – Jun 2025",
+    where: "Islamabad, on-site",
     points: ["Built the Kani Framework app in Next.js and TypeScript.", "Built an NLP chatbot for outbound communication and lead qualification."],
   },
   {
