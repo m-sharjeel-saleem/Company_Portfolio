@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       jobTitle: "Forward Deployed AI Engineer",
       image: `${site.url}/sharjeel.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
-      sameAs: [site.linkedin, site.github, site.oldPortfolio],
+      sameAs: [site.linkedin, site.github],
       knowsAbout: ["AI automation", "AI agents", "Claude API", "Model Context Protocol", "n8n", "Make", "Next.js", "Python", "RAG"],
       hasCredential: { "@type": "EducationalOccupationalCredential", name: "Claude Certified Architect, Foundations", recognizedBy: { "@type": "Organization", name: "Anthropic" }, url: site.credly },
     },

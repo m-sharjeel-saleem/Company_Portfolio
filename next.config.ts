@@ -22,8 +22,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // The CV is for people who ask for it, not for search results.
+      { source: "/Sharjeel-Saleem-CV.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // Long cache for images only. Case study pages also live under /work/, so they must not be cached like files.
-      { source: "/:dir(work|logos)/:file([^/]+\\.(?:webp|png|jpg|jpeg|svg|avif))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/:dir(work|logos|engineering)/:file([^/]+\\.(?:webp|png|jpg|jpeg|svg|avif))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
 };

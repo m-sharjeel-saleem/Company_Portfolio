@@ -379,6 +379,8 @@ img { max-width: 100%; }
 .side-projects { margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 12px; }
 .side-projects ul { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .side-projects li { background: var(--soft); padding: 5px 12px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.side-projects li a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.side-projects li a:hover { color: var(--red); }
 @media (max-width: 860px) { .about__ph, .about__tx { grid-column: 1 / -1; } .photo { max-width: 280px; margin: 0 auto 24px; } .teams__g, .cred { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Testimonials ---------- */

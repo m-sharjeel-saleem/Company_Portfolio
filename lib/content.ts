@@ -4,7 +4,6 @@ export const site = {
   tagline: "Forward Deployed AI Engineer · Claude Certified",
   linkedin: "https://www.linkedin.com/in/msharjeelsaleem/",
   credly: "https://www.credly.com/badges/cda40ef1-8a06-4e10-b01a-b61c5cc83201",
-  oldPortfolio: "https://muhammad-sharjeel-portfolio.netlify.app/",
   github: "https://github.com/m-sharjeel-saleem",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sharry00010@gmail.com",
   booking: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",

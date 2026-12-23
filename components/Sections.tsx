@@ -260,8 +260,12 @@ export function About() {
             </Reveal>
             <Reveal className="side-projects">
               <p className="label">Things I’ve built in my own time</p>
-              <ul>{["DocuChat AI", "CodeSentinel AI", "HealthScribe AI", "BaatCheet", "CodeAtlas", "Autopilot Pro", "StudyFlow", "DocConverter Pro", "Learn RAG from Basics"].map((x) => <li key={x}>{x}</li>)}</ul>
-              <p style={{ fontSize: ".93rem", marginTop: 12, color: "var(--mute)" }}>More than 14 side projects in AI, web and mobile. <a className="link" href={site.oldPortfolio} target="_blank" rel="noopener noreferrer">See the full list</a></p>
+              <ul>
+                {([["CASARA", "casara"], ["CodeAtlas", "codeatlas"], ["BaatCheet", "baatcheet"], ["DocuChat AI", "docuchat"], ["AI Research Analyst", "ai-research-analyst"], ["FitCore", "fitcore"], ["Autopilot Pro", "autopilot-pro"], ["HealthScribe AI", ""], ["Learn RAG from Basics", ""]] as const).map(([x, slug]) => (
+                  <li key={x}>{slug ? <Link href={`/engineering/${slug}`}>{x}</Link> : x}</li>
+                ))}
+              </ul>
+              <p style={{ fontSize: ".93rem", marginTop: 12, color: "var(--mute)" }}>Eight written up as case studies, plus more than a dozen smaller builds. <Link className="link" href="/engineering">See the engineering work</Link></p>
             </Reveal>
           </div>
         </div>
@@ -371,7 +375,7 @@ export function Footer() {
           </div>
           <div>
             <p className="fh">Pages</p>
-            <ul><li><Link href="/hire">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/ai-automation-australia">AI automation in Australia</Link></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
+            <ul><li><Link href="/hire">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/ai-automation-australia">AI automation in Australia</Link></li><li><Link href="/engineering">Engineering work</Link></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
           </div>
           <div>
             <p className="fh">Elsewhere</p>
@@ -380,7 +384,7 @@ export function Footer() {
               {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
               <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
               <li><a href={site.credly} target="_blank" rel="noopener noreferrer">Claude certificate ↗</a></li>
-              <li><a href={site.oldPortfolio} target="_blank" rel="noopener noreferrer">Side projects ↗</a></li>
+              <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
             </ul>
           </div>
         </div>

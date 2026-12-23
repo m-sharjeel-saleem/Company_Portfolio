@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "./content";
 
 /** Open Graph block for one page. Next replaces (not merges) openGraph per page, so every page sets the full block. */
-export function og(path: string, title: string, description: string, type: "website" | "article" = "website"): NonNullable<Metadata["openGraph"]> {
+export function og(path: string, title: string, description: string, type: "website" | "article" = "website", ownImage = false): NonNullable<Metadata["openGraph"]> {
   return {
     type,
     siteName: site.name,
@@ -10,7 +10,8 @@ export function og(path: string, title: string, description: string, type: "webs
     url: path,
     title,
     description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sharjeel Saleem, forward deployed AI engineer" }],
+    // ownImage: the route has its own opengraph-image file, which Next adds by itself.
+    ...(ownImage ? {} : { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sharjeel Saleem, forward deployed AI engineer" }] }),
   };
 }
 
