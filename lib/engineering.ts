@@ -392,26 +392,24 @@ export const experiments: { name: string; what: string; group: string; stack: st
 
 export const experience = [
   {
-    role: "AI Developer, Full-Stack Engineering and Automation",
+    role: "AI Developer",
     org: "Roar Global",
     href: "https://roar.global/",
-    when: "Oct 2026 – now",
+    when: "Oct 2026 – Present",
     where: "Singapore, remote contract",
     points: [
-      "Full-stack developer on CreatorFlow, a live Australian marketplace: the website, admin tools and creator mobile app.",
-      "Build AI automation that handles real business workflows from start to finish.",
-      "Connect language models and Claude-based agents to client operations.",
+      "Work on CreatorFlow, a live Australian creator marketplace: the website, the mobile app, Stripe Connect payouts, and the AI and integration layer.",
+      "Put LLM agents and automation into client operations through REST APIs and webhooks, in place of manual review work.",
     ],
   },
   {
     role: "AI Automation Engineer",
     org: "Apex AI",
-    when: "Apr 2026 – now",
-    where: "Sydney, part-time",
+    when: "Apr 2026 – Present",
+    where: "Sydney, remote, part-time",
     points: [
-      "Design and ship agentic AI systems that automate business processes.",
-      "Build AI voice agents and conversational systems.",
-      "Automate day-to-day operations across several client accounts.",
+      "Build and deploy AI agents and voice agents that run daily client work in sales, support and the back office.",
+      "Scope with stakeholders, write evals before shipping, and hand over every deployment with a runbook and monitoring.",
     ],
   },
   {
@@ -422,16 +420,16 @@ export const experience = [
     where: "Islamabad, on-site",
     points: [
       "Main Android developer in the team behind HockeyFood, Lulu, Trainingsmanager and House of Tennis, for Dutch sports clubs and coaches.",
-      "Delivered mobile and web products from planning to store release.",
-      "Built agent systems for task execution and automation.",
+      "Built chat, scheduling and video features in Kotlin and Jetpack Compose, connected to REST and real-time backends.",
+      "Shipped every two weeks with product and design, across web and mobile.",
     ],
   },
   {
-    role: "Applied AI Engineer, Conversational Systems and Automation",
+    role: "Applied AI Engineer",
     org: "ReactiveSpace",
     when: "May 2025 – Jun 2025",
     where: "Islamabad, on-site",
-    points: ["Built the Kani Framework app in Next.js and TypeScript.", "Built an NLP chatbot for outbound communication and lead qualification."],
+    points: ["Built a Next.js and TypeScript web app, and an NLP chatbot for lead qualification that writes to a structured database."],
   },
   {
     role: "Python Developer Intern",
@@ -443,12 +441,13 @@ export const experience = [
 ];
 
 export const skills: [string, string[]][] = [
-  ["AI and agents", ["Claude", "OpenAI", "Gemini", "LangGraph", "LangChain", "MCP", "RAG", "pgvector", "ChromaDB", "Tool calling", "Evals"]],
-  ["Automation", ["n8n", "Make", "Zapier", "Webhooks", "Celery", "Redis", "REST APIs"]],
-  ["Web and backend", ["TypeScript", "Python", "Next.js", "React", "Node.js", "FastAPI", "PostgreSQL", "Supabase"]],
+  ["AI and agents", ["Claude API", "OpenAI", "Gemini", "LangGraph", "LangChain", "MCP", "RAG", "pgvector", "ChromaDB", "Tool use", "Structured output", "Evals", "Guardrails", "Voice agents"]],
+  ["Automation", ["n8n", "Make", "Zapier", "Webhooks", "Celery", "Redis", "REST APIs", "Microsoft Graph", "Stripe"]],
+  ["Web and backend", ["TypeScript", "Python", "Next.js", "React", "Node.js", "FastAPI", "PostgreSQL", "Supabase", "BigQuery"]],
   ["Mobile", ["Swift", "SwiftUI", "Kotlin", "Jetpack Compose", "React Native"]],
   ["ML and vision", ["YOLOv8", "OpenCV", "scikit-learn", "PyTorch", "Pandas"]],
-  ["Delivery", ["Git", "GitHub Actions", "Docker", "Vercel", "Netlify", "Render"]],
+  ["Delivery", ["Git", "GitHub Actions", "CI/CD", "Docker", "Vercel", "Cloudflare", "Netlify", "Render"]],
+  ["AI-assisted development", ["Claude Code", "Claude Desktop with MCP", "Cursor", "GitHub Copilot"]],
 ];
 
 export const certifications = [

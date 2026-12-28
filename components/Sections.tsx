@@ -51,8 +51,8 @@ export function Hero() {
           <Reveal delay={0.18}><CountUp value={100} suffix="%" /><span>yours: code, accounts, data and design assets in your name</span></Reveal>
         </div>
         <ul className="assure">
-          <li><b>Australian overlap</b>Calls in your afternoon</li>
-          <li><b>Data stays local</b>Australian regions where needed</li>
+          <li><b>Hours that overlap</b>All day in Europe, afternoons in Australia</li>
+          <li><b>Data stays local</b>EU or Australian regions where needed</li>
           <li><b>Written scope</b>Agreed before work starts</li>
           <li><b>Weekly updates</b>In writing, every week</li>
           <li><b>No lock-in</b>Handover with guides</li>
@@ -108,12 +108,12 @@ export function Impact() {
         <div className="impact__grid">
           {impact.map((m, i) => (
             <Reveal key={m.who} delay={i * 0.08}>
-              <CountUp value={m.value} prefix={m.prefix} suffix={m.suffix} />
+              <CountUp value={m.value} suffix={m.suffix} />
               <p>{m.label} <strong>{m.who}</strong>{m.tail}</p>
             </Reveal>
           ))}
         </div>
-        <p className="impact__src">Figures from each business’s own website or App Store listing.</p>
+        <p className="impact__src">HockeyFood and CreatorFlow figures come from their own website or store listing. The others are from my projects.</p>
       </div>
     </section>
   );
@@ -193,7 +193,7 @@ export function WorkWall() {
           ))}
         </div>
         <div className="wall__note">
-          <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call. Based in Australia? See <Link className="link" href="/ai-automation-australia">AI automation for Australian businesses</Link>.</p>
+          <p style={{ maxWidth: "62ch" }}>Private systems, like dashboards and care records, show only what is safe to show. I’m happy to walk you through any of them on a call. Based in Australia? See <Link className="link" href="/ai-automation-australia">AI automation for Australian businesses</Link>. In Europe? See <Link className="link" href="/ai-automation-europe">AI automation and apps for European businesses</Link>.</p>
           <a className="btn btn--acc" href="#contact">Book a free automation audit <span className="ar">→</span></a>
         </div>
       </div>
@@ -249,7 +249,7 @@ export function About() {
                 </a>
                 <a href="https://sidelineagency.nl/" target="_blank" rel="noopener noreferrer">
                   <span className="wm wm--side">SIDELINE</span>
-                  <p>A software studio in The Hague and Islamabad. I’ve worked as a developer on web and mobile products for their Dutch and international clients.</p>
+                  <p>A software studio in The Hague and Islamabad. I was the main Android developer on their apps for Dutch sports clubs and coaches, and worked on web products too.</p>
                   <em>sidelineagency.nl ↗</em>
                 </a>
               </div>
@@ -375,7 +375,7 @@ export function Footer() {
           </div>
           <div>
             <p className="fh">Pages</p>
-            <ul><li><Link href="/hire">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/ai-automation-australia">AI automation in Australia</Link></li><li><Link href="/engineering">Engineering work</Link></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
+            <ul><li><Link href="/hire">Hire me</Link></li><li><Link href="/#services">Services</Link></li><li><Link href="/#work">Work</Link></li><li><Link href="/ai-automation-australia">AI automation in Australia</Link></li><li><Link href="/ai-automation-europe">AI automation in Europe</Link></li><li><Link href="/engineering">Engineering work</Link></li><li><a href="/Sharjeel-Saleem-CV.pdf" download>Download CV</a></li><li><Link href="/#contact">Contact</Link></li><li><Link href="/privacy">Privacy</Link></li></ul>
           </div>
           <div>
             <p className="fh">Elsewhere</p>

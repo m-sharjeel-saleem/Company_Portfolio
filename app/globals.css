@@ -243,9 +243,10 @@ img { max-width: 100%; }
 .dash-list li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 11px; height: 2px; background: var(--red); }
 .label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; font-stretch: 100%; color: var(--ink); margin-bottom: 10px; line-height: 1.2; }
 
-.roles__tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1.5px solid var(--ink); }
+.roles__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1.5px solid var(--ink); }
 .roles__tab { position: relative; text-align: left; background: #fff; border: 0; border-right: 1px solid var(--line); padding: 18px 16px 20px; cursor: pointer; display: grid; gap: 4px; align-content: start; min-height: 100px; transition: background 0.25s; color: inherit; }
-.roles__tab:last-child { border-right: 0; }
+.roles__tab:nth-child(4n) { border-right: 0; }
+.roles__tab:nth-child(n + 5) { border-top: 1px solid var(--line); }
 .roles__tab b { font-weight: 800; font-stretch: 90%; font-size: 1.04rem; line-height: 1.12; color: var(--ink); }
 .roles__tab small { font-size: 0.8rem; color: var(--mute); line-height: 1.3; }
 .roles__tab .badge { justify-self: start; order: -1; margin-bottom: 4px; background: var(--red); color: #fff; font-size: 0.62rem; font-weight: 800; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
@@ -261,7 +262,6 @@ img { max-width: 100%; }
 .pane__d { font-size: 1.15rem; color: var(--ink); max-width: 62ch; }
 .pane__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
 .first-job { font-size: 1.2rem; line-height: 1.35; color: var(--ink); font-weight: 600; background: var(--soft); padding: 16px 18px; border-radius: 14px; }
-@media (max-width: 1180px) { .roles__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .roles__tab:nth-child(4) { border-right: 0; } .roles__tab:nth-child(n + 5) { border-top: 1px solid var(--line); } }
 @media (max-width: 640px) { .roles__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .roles__tab { border-right: 0; border-top: 1px solid var(--line); min-height: 84px; padding: 14px 12px; } .roles__tab:nth-child(odd) { border-right: 1px solid var(--line); } .roles__tab:nth-child(-n + 2) { border-top: 0; } .roles__tab:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; } .pane__grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .pane .btn { white-space: normal; text-align: left; line-height: 1.25; } }
 
@@ -665,3 +665,26 @@ a[href="/privacy"] { text-decoration: underline; text-underline-offset: 3px; }
 .au-work i { position: absolute; right: 22px; top: 22px; font-style: normal; font-weight: 800; }
 @media (max-width: 900px) { .au-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .au-jobs, .au-work { grid-template-columns: minmax(0, 1fr); } }
+
+.au-jobs--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-role { color: var(--body); font-size: 1rem; line-height: 1.5; margin: 0 0 26px; }
+
+/* Hire page: the facts a hiring team checks first, then proof per role */
+.hire-facts { margin: 0 0 clamp(28px, 4vw, 44px); }
+.hire-facts dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+.hire-facts dl > div { border-top: 1px solid var(--line); padding: 14px 0 18px; }
+.hire-facts dt { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+.hire-facts dd { margin: 4px 0 0; color: var(--body); font-size: 0.98rem; line-height: 1.45; }
+.hire-facts__cta { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 12px; }
+.hire-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+.hire-proof li { border-top: 1px solid var(--line); padding: 20px 0 26px; }
+.hire-proof h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+.hire-proof p { margin: 6px 0 10px; color: var(--body); max-width: 60ch; }
+.hire-xp li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 6px 28px; border-top: 1px solid var(--line); padding: 20px 0 24px; }
+.hire-xp h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+.hire-xp p { margin: 0; color: var(--body); max-width: 68ch; }
+.hire-xp .hire-xp__when { color: var(--mute); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hire-xp .hire-xp__org { margin: 5px 0 8px; color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .hire-xp li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .hire-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hire-facts dl, .hire-proof, .au-jobs--two { grid-template-columns: minmax(0, 1fr); } }

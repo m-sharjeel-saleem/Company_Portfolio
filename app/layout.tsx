@@ -19,11 +19,10 @@ const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", dis
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Sharjeel Saleem · Forward Deployed AI Engineer for Growing Businesses", template: "%s · Sharjeel Saleem" },
-  description: "Forward deployed AI engineer and Claude Certified Architect. I build AI agents and automations inside your team, in your own accounts, at a fixed price.",
-  keywords: ["forward deployed engineer", "forward deployed AI engineer", "AI automation engineer", "AI automation consultant", "Claude Certified Architect", "AI agent developer", "business process automation", "n8n developer", "Make automation", "AI automation Australia", "AI automation Netherlands", "freelance AI engineer"],
+  title: { default: "Sharjeel Saleem · Forward Deployed AI Engineer", template: "%s · Sharjeel Saleem" },
+  description: "AI agents, automation and Android apps for businesses in Europe and Australia, built in your own accounts by one Claude Certified Architect.",
   authors: [{ name: "Sharjeel Saleem", url: site.linkedin }],
-  openGraph: { type: "website", siteName: "Sharjeel Saleem", locale: "en_AU", url: "/" },
+  openGraph: { type: "website", siteName: "Sharjeel Saleem", locale: "en_GB", alternateLocale: ["en_AU"], url: "/" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
   verification: {
@@ -38,8 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${site.url}/#business`,
     name: "Sharjeel Saleem",
-    description: "Forward deployed AI engineer and Claude Certified Architect building AI agents, business automations, dashboards, websites and apps for small and mid-size businesses. Works remotely with Australia, the Netherlands, Belgium, the UK and the US.",
+    description: "Forward deployed AI engineer and Claude Certified Architect building AI agents, business automations, dashboards, websites and apps for small and mid-size businesses. Clients in Australia, the Netherlands and Singapore. Open to work across Europe, the UK and the US.",
     url: site.url,
     image: `${site.url}/sharjeel.jpg`,
     areaServed: ["Australia", "Netherlands", "Belgium", "United Kingdom", "United States", "Singapore", "Sri Lanka", "United Arab Emirates", "Pakistan"],
@@ -49,17 +49,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ...(site.whatsapp ? { telephone: site.whatsapp } : {}),
     founder: {
       "@type": "Person",
+      "@id": `${site.url}/#sharjeel`,
       name: "Sharjeel Saleem",
+      alternateName: "Muhammad Sharjeel Saleem",
+      url: site.url,
       jobTitle: "Forward Deployed AI Engineer",
       image: `${site.url}/sharjeel.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
       sameAs: [site.linkedin, site.github],
-      knowsAbout: ["AI automation", "AI agents", "Claude API", "Model Context Protocol", "n8n", "Make", "Next.js", "Python", "RAG"],
+      knowsAbout: ["AI automation", "AI agents", "Multi-agent systems", "LLM evals", "Claude API", "LangGraph", "Model Context Protocol", "Voice agents", "n8n", "Make", "Next.js", "Python", "RAG", "Kotlin", "Android"],
       hasCredential: { "@type": "EducationalOccupationalCredential", name: "Claude Certified Architect, Foundations", recognizedBy: { "@type": "Organization", name: "Anthropic" }, url: site.credly },
     },
   };
   return (
-    <html lang="en-AU" className={`${archivo.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

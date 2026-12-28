@@ -46,6 +46,13 @@ export type Project = {
   tools: string[];
   url: string;
   urlLabel: string;
+  /** Second store or site link, when there is one. */
+  url2?: string;
+  url2Label?: string;
+  /** What I did and what others did, for team projects. */
+  role?: string;
+  /** Page title and description for search results. */
+  seo: { title: string; description: string };
   media: Media;
 };
 
@@ -74,6 +81,7 @@ export const projects: Project[] = [
     tools: ["Next.js", "Cloudflare Pages", "Google Tag Manager", "GA4", "BigQuery", "Looker Studio"],
     url: "https://zapitpestmelbourne.com.au/",
     urlLabel: "Visit the live site",
+    seo: { title: "Zap It Pest Control: Website and Lead Tracking", description: "How a Melbourne pest control company got a 133-page website and one report that shows which page or ad every call came from." },
     media: { type: "web", shots: [{ src: "/work/zapit.webp", label: "Homepage", url: "zapitpestmelbourne.com.au", alt: "Zap It Pest Control homepage" }] },
   },
   {
@@ -98,6 +106,7 @@ export const projects: Project[] = [
     tools: ["Next.js", "TypeScript", "Supabase", "Vercel", "ServiceM8 API", "Xero API"],
     url: "https://www.climatemaster.com.au/",
     urlLabel: "Visit their website",
+    seo: { title: "Climate Master: ServiceM8 and Xero Dashboard", description: "A private sales dashboard for a Canberra company. It reads ServiceM8 and Xero every hour and replaced an Excel job book." },
     media: {
       type: "web",
       shots: [{ src: "/work/climate-wide.webp", label: "Sign-in", url: "Climate Master sales dashboard (private)", alt: "Climate Master dashboard sign-in screen" }],
@@ -127,6 +136,7 @@ export const projects: Project[] = [
     tools: ["Claude", "Make", "Google Sheets", "Apps Script", "Microsoft 365"],
     url: "https://yalemigration.com.au/",
     urlLabel: "Visit the live site",
+    seo: { title: "Yale Migration: AI Letter and Deadline Tracker", description: "A Brisbane migration agency’s website, plus a system where Claude reads each letter and every legal deadline is checked twice." },
     media: {
       type: "web",
       shots: [
@@ -158,6 +168,7 @@ export const projects: Project[] = [
     tools: ["TypeScript", "Microsoft Graph", "SharePoint", "Claude", "GitHub Actions"],
     url: "https://www.hilltopcaring.com.au/",
     urlLabel: "Visit their website",
+    seo: { title: "Hilltop Caring: AI Document Filing in SharePoint", description: "Two automations that read a shared Microsoft 365 mailbox, sort care documents with Claude and file them in SharePoint." },
     media: {
       type: "flow",
       steps: [
@@ -191,6 +202,7 @@ export const projects: Project[] = [
     tools: ["Next.js", "TypeScript", "React Native", "Supabase", "Stripe"],
     url: "https://creatorflow.com.au/",
     urlLabel: "Visit the live site",
+    seo: { title: "CreatorFlow: Marketplace Web and Mobile Platform", description: "Full-stack work on a live Australian marketplace where brands order videos and creators get paid through Stripe." },
     media: { type: "web", shots: [{ src: "/work/cf-hero.webp", label: "Home", url: "creatorflow.com.au", alt: "CreatorFlow homepage" }] },
   },
   {
@@ -215,13 +227,14 @@ export const projects: Project[] = [
     tools: ["Mobile-first website", "Catalogue", "WhatsApp"],
     url: "https://huzon.pk/",
     urlLabel: "Visit the live site",
+    seo: { title: "Huzon: Online Used-Phone Shop", description: "A mobile-first phone shop where every handset has its own photos, an IMEI check and a 24-hour hold while you pay." },
     media: { type: "web", shots: [{ src: "/work/huzon.webp", label: "Home", url: "huzon.pk", alt: "Huzon homepage" }] },
   },
   {
     slug: "lulu",
     name: "Lulu",
     place: "Netherlands",
-    kind: "Club app, iPhone and Android",
+    kind: "Club chat app, Android",
     logo: "/logos/logo-lulu.png",
     logoSize: [77, 120],
     color: "#223C9A",
@@ -229,45 +242,53 @@ export const projects: Project[] = [
     lead: "One place for a hockey club to talk.",
     numbers: [["Chat", "channels, DMs and threads"], ["2", "languages"], ["3", "ways to sign in"]],
     before: "Club communication was scattered across group chats and email.",
-    did: "An app with channels, direct messages, threads, photos and video.",
-    after: "Live on the App Store in Dutch and English, with sign-in by Apple, Google or email.",
+    did: "Built the Android app: channels, direct messages, threads, photos and video.",
+    after: "Live on Google Play and the App Store in Dutch and English, with sign-in by Apple, Google or email.",
     built: [
       ["Sign-in", "Apple, Google or email."],
       ["Channels", "For teams, committees and the board, plus direct messages."],
       ["Threads and media", "Replies stay with their message. Photos and video in the chat."],
     ],
-    tools: ["iOS", "Android", "Push notifications"],
-    url: "https://apps.apple.com/sa/app/lulu-lisa/id6748387211",
-    urlLabel: "See it on the App Store",
+    tools: ["Android", "Kotlin", "Push notifications"],
+    role: "Main Android developer. A colleague at Sideline built the iPhone version, and we kept both apps in step.",
+    url: "https://play.google.com/store/apps/details?id=nl.lisa.lulu.app",
+    urlLabel: "See it on Google Play",
+    url2: "https://apps.apple.com/nl/app/lulu-lisa/id6748387211",
+    url2Label: "App Store",
+    seo: { title: "Lulu: Android Chat App for Dutch Hockey Clubs", description: "The Android app for Lulu, where Dutch hockey clubs talk in channels, direct messages and threads. In Dutch and English." },
     media: { type: "app", screens: ["/work/lisa-1.webp", "/work/lisa-2.webp", "/work/lisa-3.webp", "/work/lisa-4.webp", "/work/lisa-5.webp"], pair: [2, 3] },
   },
   {
     slug: "hockeyfood",
     name: "HockeyFood",
     place: "Netherlands",
-    kind: "Coaching app, iPhone and Android",
+    kind: "Coaching app, Android",
     color: "#2C1D52",
     note: "training matched to your role",
     lead: "A coaching library that knows who you are.",
     numbers: [["600+", "skill videos"], ["300+", "articles"], ["AI", "coaching chatbot"]],
     before: "Coaches had their exercises, videos and articles spread across folders and sites.",
-    did: "A personal timeline, a searchable library of exercises and courses, and a chatbot.",
-    after: "Training matched to each coach’s role and age group, live on the App Store.",
+    did: "Built the Android app: a personal timeline, a searchable library of exercises and courses, and a chatbot.",
+    after: "Training matched to each coach’s role and age group, live on Google Play and the App Store.",
     built: [
       ["Timeline", "Recommended training by role and age group."],
       ["Library", "Exercises, skills, videos, articles, e-books and courses, with search."],
       ["Chatbot", "Quick answers to coaching questions. Sign-in with a club account."],
     ],
-    tools: ["iOS", "Android", "AI chatbot"],
-    url: "https://apps.apple.com/us/app/hockeyfood/id6751440772",
-    urlLabel: "See it on the App Store",
+    tools: ["Android", "Kotlin", "AI chatbot"],
+    role: "Main Android developer. A colleague at Sideline built the iPhone version, and we kept both apps in step.",
+    url: "https://play.google.com/store/apps/details?id=com.sideline.hockeyfood",
+    urlLabel: "See it on Google Play",
+    url2: "https://apps.apple.com/nl/app/hockeyfood/id6751440772",
+    url2Label: "App Store",
+    seo: { title: "HockeyFood: Android Coaching App with AI Chatbot", description: "The Android app for HockeyFood, a Dutch coaching platform with 600+ skill videos, training by role and an AI chatbot." },
     media: { type: "app", screens: ["/work/hf-1.webp", "/work/hf-2.webp", "/work/hf-3.webp", "/work/hf-4.webp"], pair: [0, 1] },
   },
   {
     slug: "house-of-tennis",
     name: "House of Tennis",
     place: "Netherlands",
-    kind: "Lesson app for teachers, iPhone",
+    kind: "Lesson app for teachers, Android",
     logo: "/logos/logo-tennis.png",
     logoSize: [220, 120],
     color: "#1B3FB8",
@@ -275,16 +296,20 @@ export const projects: Project[] = [
     lead: "Lessons and attendance, one tap away.",
     numbers: [["1 tap", "attendance"], ["Day", "view of every lesson"], ["2", "languages"]],
     before: "Tennis teachers needed their day’s lessons at hand and a quick way to record who turned up.",
-    did: "A day view of lessons, one-tap attendance with absence reasons, and one-tap lesson planning.",
-    after: "Live on the App Store in English and Dutch.",
+    did: "Built the Android app: a day view of lessons, one-tap attendance with absence reasons, and one-tap lesson planning.",
+    after: "Live on Google Play and the App Store in English and Dutch.",
     built: [
       ["Today", "Lessons with group, level and number of students."],
       ["Attendance", "One tap, with absence reasons."],
       ["Planning", "A new lesson in one tap."],
     ],
-    tools: ["iOS", "Scheduling"],
-    url: "https://apps.apple.com/pk/app/house-of-tennis/id6743434920",
-    urlLabel: "See it on the App Store",
+    tools: ["Android", "Kotlin", "Scheduling"],
+    role: "Main Android developer. A colleague at Sideline built the iPhone version, and we kept both apps in step.",
+    url: "https://play.google.com/store/apps/details?id=nl.houseoftennis.app",
+    urlLabel: "See it on Google Play",
+    url2: "https://apps.apple.com/nl/app/house-of-tennis/id6743434920",
+    url2Label: "App Store",
+    seo: { title: "House of Tennis: Android App for Tennis Teachers", description: "The Android app Dutch tennis teachers use to see the day’s lessons and record attendance in one tap. In Dutch and English." },
     media: { type: "app", screens: ["/work/ht-1.webp", "/work/ht-2.webp", "/work/ht-3.webp"], pair: [1, 2] },
   },
 ];
@@ -292,10 +317,10 @@ export const projects: Project[] = [
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const impact = [
-  { value: 600, suffix: "+", label: "skill videos and 300+ articles in", who: "HockeyFood", tail: ", used by Dutch hockey coaches" },
+  { value: 600, suffix: "+", label: "skill videos in", who: "HockeyFood", tail: ", a platform for more than 150 hockey clubs" },
   { value: 4000, suffix: "+", label: "videos delivered on", who: "CreatorFlow", tail: ", with 1,300+ creators" },
-  { value: 1, prefix: "$", suffix: "B+", label: "in client revenue a year that", who: "Roar Global", tail: " reports enabling across its 5,000+ clients" },
-  { value: 5, suffix: ".0★", label: "from 260 Google reviews for", who: "Zap It Pest Control", tail: "" },
+  { value: 350, suffix: "+", label: "old links moved for", who: "Zap It Pest Control", tail: ", with Google rankings kept" },
+  { value: 48, suffix: " h", label: "to the first working version for", who: "Yale Migration", tail: "" },
 ];
 
 export type Service = {
@@ -367,22 +392,23 @@ export const services: Service[] = [
     flow: [["Your users", "members, customers, staff"], ["App", "iPhone, Android, web"], ["Backend", "accounts, data, payments"], ["Notifications", "at the right moment"]],
     goodFor: "Clubs, platforms and service businesses with users to look after.",
     get: ["iPhone and Android apps", "Accounts, data and notifications behind them", "Payments with Stripe when you need them", "Release to the App Store and Google Play"],
-    tools: ["React Native", "Next.js", "Supabase", "Stripe"],
+    tools: ["Kotlin", "React Native", "Next.js", "Supabase", "Stripe"],
     proof: ["lulu", "hockeyfood", "house-of-tennis", "creatorflow"],
   },
 ];
 
-export type Role = { title: string; sub: string; description: string; hire: string[]; firstJob: string; tools: string[]; need: string; certified?: boolean };
+export type Role = { title: string; sub: string; description: string; hire: string[]; firstJob: string; tools: string[]; need: string; certified?: boolean; proof?: { href: string; label: string } };
 
 export const roles: Role[] = [
   {
     title: "Forward Deployed AI Engineer",
     sub: "Embedded in your team",
     description: "I join your team for the length of the job, like one of your own. I sit in on the real work, find where the hours go, and ship AI agents and automations into your live systems, then stay until your people run them with confidence.",
-    hire: ["Join your team for a set block of weeks or days a month", "Map how the work really gets done, with the people who do it", "Ship AI agents and automations into your live systems", "Measure the hours saved and the mistakes caught", "Train your team and hand everything over"],
+    hire: ["Join your team for a set block of weeks or days a month", "Map how the work really gets done, with the people who do it", "Ship AI agents and automations into your live systems", "Test with evals before launch, with guardrails and monitoring after", "Train your team and hand over with a runbook"],
     firstJob: "Two weeks with your operations team, ending with one automation live and a ranked list of the next five.",
     tools: ["Claude API", "MCP", "n8n", "Python", "Your own stack"],
     need: "Forward deployed",
+    proof: { href: "/work/hilltop-caring", label: "Hilltop Caring" },
   },
   {
     title: "AI Engineer",
@@ -392,6 +418,27 @@ export const roles: Role[] = [
     firstJob: "A document assistant your team can trust, with sources shown.",
     tools: ["Claude", "OpenAI", "LangGraph", "pgvector", "Python", "FastAPI"],
     need: "AI agent",
+    proof: { href: "/engineering/docuchat", label: "DocuChat AI" },
+  },
+  {
+    title: "Android Developer",
+    sub: "Kotlin and Jetpack Compose",
+    description: "I build native Android apps, from the first screen to the Google Play release. I was the main Android developer on four apps for Dutch sports clubs and coaches, all live today.",
+    hire: ["Native apps in Kotlin and Jetpack Compose", "Chat, scheduling, video and push notifications", "Offline storage and background sync", "AI features inside the app", "Google Play release and updates"],
+    firstJob: "One new feature in your existing app, shipped to a test group on Google Play.",
+    tools: ["Kotlin", "Jetpack Compose", "Coroutines and Flow", "Room", "Hilt"],
+    need: "App",
+    proof: { href: "/work/lulu", label: "Lulu" },
+  },
+  {
+    title: "Full-stack Developer",
+    sub: "Web apps, mobile apps, platforms",
+    description: "The product side: web apps, mobile apps, dashboards and the backend behind them, from first screen to launch.",
+    hire: ["Web apps and client portals", "iPhone and Android apps", "Dashboards and admin tools", "Payments, accounts and notifications", "Launch and ongoing releases"],
+    firstJob: "A client portal where customers see their jobs, invoices and documents.",
+    tools: ["Next.js", "React Native", "TypeScript", "Supabase", "Postgres", "Stripe"],
+    need: "App",
+    proof: { href: "/work/creatorflow", label: "CreatorFlow" },
   },
   {
     title: "Claude Automation Engineer",
@@ -402,6 +449,7 @@ export const roles: Role[] = [
     tools: ["Claude API", "Tool use", "MCP", "Claude Code", "Skills"],
     need: "AI agent",
     certified: true,
+    proof: { href: "/work/yale-migration", label: "Yale Migration" },
   },
   {
     title: "Automation Engineer",
@@ -411,6 +459,7 @@ export const roles: Role[] = [
     firstJob: "Leads from your forms land in your CRM and get a follow-up, automatically.",
     tools: ["n8n", "Make", "Zapier", "Apps Script", "Webhooks", "REST APIs"],
     need: "Automation",
+    proof: { href: "/work/hilltop-caring", label: "Hilltop Caring" },
   },
   {
     title: "Voice AI Engineer",
@@ -422,15 +471,6 @@ export const roles: Role[] = [
     need: "AI agent",
   },
   {
-    title: "Full-stack Developer",
-    sub: "Web apps, mobile apps, platforms",
-    description: "The product side: web apps, mobile apps, dashboards and the backend behind them, from first screen to launch.",
-    hire: ["Web apps and client portals", "iPhone and Android apps", "Dashboards and admin tools", "Payments, accounts and notifications", "Launch and ongoing releases"],
-    firstJob: "A client portal where customers see their jobs, invoices and documents.",
-    tools: ["Next.js", "React Native", "TypeScript", "Supabase", "Postgres", "Stripe"],
-    need: "App",
-  },
-  {
     title: "Growth and Tracking Engineer",
     sub: "GTM, analytics and reporting",
     description: "I make sure you know where every lead and sale comes from, and that your ad platforms get the right conversion data.",
@@ -438,6 +478,7 @@ export const roles: Role[] = [
     firstJob: "A report that shows cost per lead by channel, every week.",
     tools: ["Google Tag Manager", "GA4", "Google Ads", "Meta", "Looker Studio", "BigQuery"],
     need: "Tracking / GTM",
+    proof: { href: "/work/zap-it-pest-control", label: "Zap It Pest Control" },
   },
 ];
 
@@ -483,13 +524,21 @@ export const faqGroups: FaqGroup[] = [
   {
     group: "Data and AI",
     items: [
-      ["Is our data safe? Where does it go?", "It stays in your systems. I ask for the least access the job needs, read-only where possible, and can keep data in Australian regions. Where I use Claude, it runs through Anthropic’s commercial API, which doesn’t use your data to train models by default."],
+      ["Is our data safe? Where does it go?", "It stays in your systems. I ask for the least access the job needs, read-only where possible, and can keep your database and files in Australian or EU regions. Where I use Claude, it runs through Anthropic’s commercial API, which doesn’t use your data to train models by default."],
       ["What happens when the AI gets something wrong?", "I design for it. The AI reads and sorts, plain rules double-check it, and a person approves anything that matters. At Yale Migration, every legal deadline is worked out two ways. If the answers disagree, it stops and asks a person."],
       ["Will this replace my staff?", "It replaces the copying, sorting and chasing, not the people. In practice your team gets hours back for work that needs a person: customers, judgement calls and the jobs that were always being pushed to next week."],
       ["Is there anything you’d tell me not to automate?", "Yes. Anything that changes every few weeks, needs real judgement on every case, or only happens a few times a month is usually not worth it. I’ll tell you that on the first call rather than sell you something you don’t need."],
       ["Do we have to change the software we already use?", "No. I connect to what you already run, like Xero, ServiceM8, Microsoft 365 and Google Workspace. Switching tools only makes sense when the tool itself is the problem."],
     ],
   },
+];
+
+/** Questions only European clients ask. Shown on the Europe page. */
+export const europeFaq: [string, string][] = [
+  ["How do you handle GDPR?", "You stay in control of the data, and I only process it on your instructions. I ask for the least access the job needs, can keep your database and files in an EU region, and can sign your data processing agreement. AI processing may happen outside the EU, so we agree on that in writing before any personal data is used."],
+  ["Do our working hours overlap?", "Yes, for your whole day. Nine to five in Amsterdam is early afternoon to evening in Islamabad, so I can join your stand-ups and answer the same day."],
+  ["Do you work in Dutch or German?", "We work together in English. The apps I’ve helped build for Dutch clubs run in Dutch and English. For any other language, your team checks the final wording."],
+  ["Can you join our development team?", "Yes, as an independent contractor, for a fixed project or month by month. I work in your repositories, follow your reviews and keep to your conventions."],
 ];
 
 export const promises = [

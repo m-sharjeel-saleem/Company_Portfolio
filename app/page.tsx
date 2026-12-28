@@ -31,8 +31,8 @@ export default function Home() {
             <SectionHead no="01" name="Services" title="AI automation first. Everything around it too." text="AI agents and automation are the core. Dashboards, websites and apps are how they reach your team and your customers." />
             <Reveal><Services services={services} proof={proof} /></Reveal>
             <Reveal className="hire-strip">
-              <p>Hiring for a role instead? Forward deployed AI engineer, AI engineer, automation, voice AI, full-stack or tracking.</p>
-              <Link className="link" href="/hire">See the seven roles →</Link>
+              <p>Hiring for a role instead? AI engineer, Android, full-stack, automation, voice AI or tracking.</p>
+              <Link className="link" href="/hire">See the roles →</Link>
             </Reveal>
           </div>
         </section>

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!c) return {};
   return {
     title: seoTitle[c.slug] ?? c.name,
-    description: clampDescription(c.lead),
+    description: clampDescription(`${c.short}. How it works, the design decisions and the stack.`),
     alternates: { canonical: `/engineering/${c.slug}` },
     openGraph: og(`/engineering/${c.slug}`, `${c.name}: ${c.short}`, c.short, "article", true),
   };

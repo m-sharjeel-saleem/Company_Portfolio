@@ -8,7 +8,7 @@ import { cases, certifications, eng, experience, experiments, groups, skills, wa
 import { site } from "@/lib/content";
 import { breadcrumbLd, og } from "@/lib/seo";
 
-const description = "Engineering case studies by Sharjeel Saleem: multi-agent AI systems, automation, document AI and native iOS, Android and web apps, with architecture.";
+const description = "Engineering work by a forward deployed AI engineer: multi-agent systems, automation, document AI and native Android, iOS and web apps.";
 
 export const metadata: Metadata = {
   title: "Engineering Work: AI Agents, Automation and Apps",
@@ -39,8 +39,8 @@ export default function EngineeringPage() {
         "@id": `${site.url}/#sharjeel`,
         name: "Sharjeel Saleem",
         alternateName: "Muhammad Sharjeel Saleem",
-        jobTitle: "AI Engineer",
-        url: `${site.url}/engineering`,
+        jobTitle: "Forward Deployed AI Engineer",
+        url: site.url,
         image: `${site.url}/sharjeel.jpg`,
         email: `mailto:${eng.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
@@ -62,7 +62,7 @@ export default function EngineeringPage() {
             <h1 id="intro-h">I build AI that checks its own work.</h1>
             <div className="e-intro__row">
               <p className="e-intro__lead">
-                This is the engineering side of my work: multi-agent systems, automation and document AI, and the iOS, Android and web apps around them. Each project is opened up so you can see how it works and why it’s built that way.
+                This is the engineering behind my forward deployed work: multi-agent systems, automation and document AI, and the iOS, Android and web apps around them. Each project is opened up so you can see how it works and why it’s built that way.
               </p>
               <div className="intro__side">
                 <p className="e-intro__cert">

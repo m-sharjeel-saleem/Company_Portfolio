@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import ShotTabs from "@/components/ShotTabs";
 import { Footer } from "@/components/Sections";
 import { bySlug, projects, site } from "@/lib/content";
-import { breadcrumbLd, clampDescription, og } from "@/lib/seo";
+import { breadcrumbLd, og } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,8 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) return {};
-  const title = `${p.name} case study`;
-  const description = clampDescription(`${p.lead} ${p.after}`);
+  const { title, description } = p.seo;
   return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: og(`/work/${p.slug}`, `${title} · Sharjeel Saleem`, description, "article") };
 }
 
@@ -70,7 +69,7 @@ export default async function CasePage({ params }: Props) {
               </div>
             )}
             <p className="hand stage-cap">
-              {m.type === "web" ? m.caption ?? "click the screen to see it full size" : m.type === "app" ? "the real App Store screens. Swipe through them" : m.caption}
+              {m.type === "web" ? m.caption ?? "click the screen to see it full size" : m.type === "app" ? "the real app screens. Swipe through them" : m.caption}
             </p>
           </div>
         </section>
@@ -88,6 +87,7 @@ export default async function CasePage({ params }: Props) {
                 <dl>{p.built.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
               </Reveal>
               <Reveal delay={0.08}>
+                {p.role && <><p className="label">My role</p><p className="case-role">{p.role}</p></>}
                 <p className="label">Tools</p>
                 <ul>{p.tools.map((t) => <li key={t}>{t}</li>)}</ul>
               </Reveal>
@@ -95,6 +95,7 @@ export default async function CasePage({ params }: Props) {
             <div className="case-cta">
               <Link className="btn btn--red" href="/#contact">Start a project like this <span className="ar">→</span></Link>
               <a className="link" href={p.url} target="_blank" rel="noopener noreferrer">{p.urlLabel} ↗</a>
+              {p.url2 && <a className="link" href={p.url2} target="_blank" rel="noopener noreferrer">{p.url2Label} ↗</a>}
             </div>
           </div>
         </section>
@@ -118,7 +119,7 @@ export default async function CasePage({ params }: Props) {
                 description: `${p.lead} ${p.after}`,
                 about: p.kind,
                 locationCreated: p.place,
-                author: { "@type": "Person", name: "Sharjeel Saleem", url: site.url },
+                author: { "@type": "Person", "@id": `${site.url}/#sharjeel`, name: "Sharjeel Saleem", url: site.url },
                 url: `${site.url}/work/${p.slug}`,
               },
             ]),

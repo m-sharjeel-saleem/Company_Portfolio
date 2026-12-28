@@ -6,7 +6,8 @@ export function og(path: string, title: string, description: string, type: "webs
   return {
     type,
     siteName: site.name,
-    locale: "en_AU",
+    locale: "en_GB",
+    alternateLocale: ["en_AU"],
     url: path,
     title,
     description,

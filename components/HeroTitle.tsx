@@ -8,7 +8,7 @@ export default function HeroTitle() {
     <h1 aria-label="Less admin. More leads. Numbers you trust.">
       {lines.map((l, i) => (
         <span className="ln" key={l.text} aria-hidden="true">
-          <span style={{ animationDelay: `${0.1 + i * 0.1}s` }}>{l.red ? <em>{l.text}</em> : l.text}</span>
+          <span style={{ animationDelay: `${0.1 + i * 0.1}s` }}>{l.red ? <em>{l.text}</em> : l.text}</span>{" "}
         </span>
       ))}
     </h1>
